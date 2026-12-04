@@ -28,6 +28,7 @@ NEUTRAL = {
     "code_prefix": "DDU",
     "logo_alt": "DICOM Disc Utility",
     "caption": "",
+    "banner": "",
 }
 PICTURES = ("logo.png", "logo-dark.png", "app.ico", "view.ico", "launcher.exe")
 

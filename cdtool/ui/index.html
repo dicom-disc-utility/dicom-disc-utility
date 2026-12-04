@@ -48,6 +48,7 @@ button{cursor:pointer}
 
 /* main */
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
+.demobar:empty{display:none}
 .demobar{background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:500;padding:7px 34px;border-bottom:1px solid var(--warn-line)}
 .top{padding:20px 34px 0}
 .top h1{margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em}
@@ -659,7 +660,7 @@ const ready = new Promise(res => {
 });
 async function call(name, ...args) {
   if (bridge === null) { bridge = (await ready) || demo; document.body.classList.toggle("real", bridge !== demo);
-    if (bridge !== demo) $("demobar").textContent = "Development build - not for use with patients yet.";
+    if (bridge !== demo) $("demobar").textContent = "{{banner}}";   /* empty for brands without one: the bar is hidden */
     if (engineMissing) { $("demobar").textContent = "The screens could not connect to the program's engine, so nothing here is real. Close the program and start it again."; $("demobar").style.background = "var(--bad-soft)"; $("demobar").style.color = "var(--bad)"; } }
   const target = (SIM || typeof bridge[name] !== "function") ? demo : bridge;
   try { return await target[name](...args); }

@@ -8,5 +8,6 @@
   "disc_title": "Patient images",
   "code_prefix": "DDU",
   "logo_alt": "DICOM Disc Utility",
-  "caption": ""
+  "caption": "",
+  "banner": ""
 }
