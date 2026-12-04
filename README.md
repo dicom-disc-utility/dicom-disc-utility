@@ -13,6 +13,31 @@ burning built into Windows, so any CD/DVD burner Windows can see should work wit
 > **Not a medical device.** The program's own image viewer is for checking images, not for diagnosis.
 > The optional disc viewer (Weasis) is likewise not a certified medical device.
 
+## Install (Windows 10/11)
+
+**Easiest:** open the Start menu, type `PowerShell`, open it, paste this line and press Enter:
+
+    irm https://raw.githubusercontent.com/dicom-disc-utility/dicom-disc-utility/main/install.ps1 | iex
+
+**Or:** download this repository (green **Code** button, then **Download ZIP**), unzip it and
+double-click **`Install.bat`**.
+
+Either way the installer:
+- downloads the latest program and the free Weasis disc viewer,
+- puts them in your own user folder (no administrator rights needed),
+- adds the program to the Start menu and the desktop.
+
+Run it again at any time to update. To remove it, double-click **`Uninstall.bat`**
+(or run `install.ps1 -Uninstall`). Your settings are kept unless you delete
+`%LOCALAPPDATA%\DICOM Disc Utility` yourself.
+
+The program is not code-signed yet, so Windows may ask once before the first start:
+click **More info**, then **Run anyway**.
+
+Prefer to do it by hand? Download `DICOM.Disc.Utility.exe` from the
+[latest release](https://github.com/dicom-disc-utility/dicom-disc-utility/releases/latest) and run it.
+The disc viewer is optional - see "The viewer on the disc" below.
+
 ## What it does
 
 - Burn from an exam zip or a folder of DICOM files; a read-back check after burning compares every file.
@@ -27,7 +52,7 @@ burning built into Windows, so any CD/DVD burner Windows can see should work wit
   The diagnostic log keeps patient IDs and accession numbers for tracing, and blanks names and dates of birth.
 - Runs per user, without administrator rights.
 
-## Getting started (Windows 10/11)
+## Running from the source code (for developers)
 
     py -m pip install -r requirements.txt
     py -m cdtool.start                      or double-click "Start Disc Utility.bat"
@@ -63,9 +88,10 @@ PACS name, disc label, support-code prefix - comes from a brand pack in `cdtool/
 
 ### The viewer on the disc
 
-To put a viewer on every disc, unpack the Weasis portable release (weasis.org) into a folder called
-`viewer` beside the .exe, or in `%LOCALAPPDATA%\DICOM Disc Utility\viewer`. The program copies it to
-each disc with a small start program.
+The installer adds it for you. By hand: unpack the Weasis 64-bit Windows `.msi` from
+[weasis.org](https://weasis.org) without installing it (`msiexec /a Weasis-x.y.z-x86-64.msi /qn TARGETDIR=C:\temp\w`)
+and copy the folder holding `Weasis.exe` to a folder called `viewer` beside the program's .exe, or to
+`%LOCALAPPDATA%\DICOM Disc Utility\viewer`. The program copies it onto each disc with a small start program.
 
 ## Tests
 
