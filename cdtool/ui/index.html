@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>{{product}}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --brand:#5B0A9C; --brand-dark:#43077A; --brand-soft:#F1E8F8; --brand-line:#DCC7EE; --btn:#5B0A9C; --btn-hover:#43077A;
+  --ink:#26252B; --ink-2:#55535E; --ink-3:#8B8994; --line:#E4E2EA; --line-2:#C9C7D1; --line-soft:#F0EEF4; --bg:#F6F5F8; --card:#FFFFFF; --card-2:#FBFAFC;
+  --hover:#F6F4F9; --chip:#EFEEF3; --track:#ECEAF1; --input:#FFFFFF; --scrim:rgba(246,245,248,.78);
+  --ok:#1E7B4F; --ok-solid:#1E7B4F; --ok-soft:#E6F4EC; --warn:#9A5B00; --warn-soft:#FFF4DC; --warn-line:#F2E2B8; --bad:#B3261E; --bad-soft:#FCE9E7;
+  --radius:10px; --shadow:0 1px 2px rgba(38,37,43,.06),0 4px 14px rgba(38,37,43,.05);
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --brand:#A46BF0; --brand-dark:#D9C2F8; --brand-soft:#2C2040; --brand-line:#4B3470; --btn:#7B2CBF; --btn-hover:#8E3FD1;
+  --ink:#F1EFF5; --ink-2:#BAB6C6; --ink-3:#8C8799; --line:#322E3C; --line-2:#4A4557; --line-soft:#29252F; --bg:#131117; --card:#1D1A23; --card-2:#221F29;
+  --hover:#272330; --chip:#2D2936; --track:#302B39; --input:#16131B; --scrim:rgba(12,10,15,.78);
+  --ok:#62CF9A; --ok-solid:#2E9E6B; --ok-soft:#16352A; --warn:#F0BC62; --warn-soft:#352810; --warn-line:#4E3C17; --bad:#FF8F85; --bad-soft:#3F1F1C;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.sel{user-select:text}
+
+/* sidebar */
+.side{width:232px;flex:none;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand{padding:22px 20px 6px}
+.brand img{width:150px;display:block}
+.brand .l-dark,[data-theme=dark] .brand .l-light{display:none}
+[data-theme=dark] .brand .l-dark{display:block}
+.brand .product:empty{display:none}
+.brand .product{margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.nav{padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;color:var(--ink-2);text-decoration:none;font-weight:500;cursor:pointer}
+.nav a:hover{background:var(--hover)}
+.nav a svg{width:18px;height:18px;flex:none}
+.nav a.on{background:var(--brand-soft);color:var(--brand-dark);font-weight:600}
+.pill{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--ink-3);white-space:nowrap}
+.pill.demo{background:var(--warn-soft);color:var(--warn)}
+.side .foot{margin-top:auto;padding:14px 20px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.side .foot button{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:99px;padding:4px 11px;font-size:12px;font-weight:600}
+.side .foot button:hover{background:var(--hover)}
+
+/* main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.demobar{background:var(--warn-soft);color:var(--warn);font-size:12.5px;font-weight:500;padding:7px 34px;border-bottom:1px solid var(--warn-line)}
+.top{padding:20px 34px 0}
+.top h1{margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.top p{margin:3px 0 0;color:var(--ink-2)}
+.page{display:none;flex:1;min-height:0;flex-direction:column}
+.page.on{display:flex}
+.steps{display:flex;margin:18px 34px 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.steps li{display:flex;align-items:center;gap:9px;padding:0 22px 13px 0;margin-right:22px;color:var(--ink-3);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.steps .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:12px;font-weight:600}
+.steps li.on{color:var(--brand-dark);border-bottom-color:var(--brand)}
+.steps li.on .n{background:var(--btn);border-color:var(--btn);color:#fff}
+.steps li.done{color:var(--ink-2)}
+.steps li.done .n{background:var(--ok-solid);border-color:var(--ok-solid);color:#fff;font-size:0}
+.steps li.done .n::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.body{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px 34px 30px}
+.view{display:none;max-width:980px}
+.view.on{display:block;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:20px 22px}
+h2{font-size:15px;font-weight:600;margin:0 0 4px}
+.muted{color:var(--ink-2)}
+.small{font-size:12.5px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:8px;font-weight:600}
+.btn:hover{border-color:var(--line-2);background:var(--hover)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn:disabled{opacity:.45;cursor:default;pointer-events:none}
+.link{background:none;border:0;color:var(--brand);font-weight:600;padding:0}
+.link:hover{text-decoration:underline}
+.row{display:flex;gap:12px;align-items:center}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.savebar{position:sticky;bottom:0;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink-2);z-index:2}
+.savebar.dirty{border-color:var(--warn);color:var(--warn);font-weight:600}
+.savebar.dirty #saveSettings{background:var(--btn);border-color:var(--btn);color:#fff;padding:11px 26px;font-size:15px;box-shadow:0 0 0 4px var(--brand-soft)}
+.actions .left{margin-right:auto}
+.actions .left + .ibtn{margin-left:-0px}
+.actions:has(#ejectBtn) .left{margin-right:0}
+.ibtn{display:inline-flex;align-items:center;gap:8px}
+.ibtn svg{width:17px;height:17px}
+.gap{margin-bottom:16px}
+
+/* forms */
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;align-items:end}
+.fields.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+label.f{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:600;color:var(--ink-2)}
+label.f input,label.f select{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--input);color:var(--ink);font-weight:400;font-size:14px;outline:none}
+label.f input:focus,label.f select:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
+
+/* source */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.choice{padding:24px 24px 22px;display:flex;flex-direction:column;gap:6px;min-height:228px}
+.choice .ico{width:42px;height:42px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:8px}
+.choice .ico svg{width:22px;height:22px}
+.choice p{margin:0 0 14px;color:var(--ink-2)}
+.choice .go{margin-top:auto}
+.hint{margin-top:18px;padding:13px 16px;border-radius:8px;background:var(--card);border:1px dashed var(--line);color:var(--ink-2);font-size:13px}
+
+/* review */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.tile{padding:14px 16px}
+.tile .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.tile .v{font-size:24px;font-weight:600;margin-top:2px;letter-spacing:-.01em}
+.cap .bar,.meter{height:8px;border-radius:99px;background:var(--track);overflow:hidden;margin:10px 0 6px}
+.cap .bar i,.meter i{display:block;height:100%;background:var(--brand);border-radius:99px;min-width:6px;transition:width .25s linear}
+.banner{display:flex;gap:11px;align-items:flex-start;padding:12px 15px;border-radius:8px;margin-bottom:16px;font-weight:500}
+.banner svg{width:18px;height:18px;flex:none;margin-top:1px}
+.banner.warn{background:var(--warn-soft);color:var(--warn)}
+.banner.bad{background:var(--bad-soft);color:var(--bad)}
+.banner.ok{background:var(--ok-soft);color:var(--ok)}
+.banner small{display:block;font-weight:400;opacity:.9}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);text-align:left;font-weight:600;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--card-2)}
+th.chk input{vertical-align:middle}
+th:first-child{border-top-left-radius:var(--radius)} th:last-child{border-top-right-radius:var(--radius)}
+td{padding:12px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.pick{cursor:pointer} tr.pick:hover td{background:var(--hover)} tr.pick.sel-row td{background:var(--brand-soft)}
+td .sub{color:var(--ink-3);font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.chk,th.chk{width:38px;padding-right:0}
+.tag{display:inline-block;padding:1px 8px;border-radius:5px;background:var(--brand-soft);color:var(--brand-dark);font-weight:600;font-size:12px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)} .tag.grey{background:var(--chip);color:var(--ink-2)}
+details{margin-top:14px}
+details summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+details ul{margin:8px 0 0;padding:0 0 0 18px;color:var(--ink-2);font-size:13px}
+.empty{padding:26px;text-align:center;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ptabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:16px 0 14px}
+.ptab{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 14px;min-width:0;min-height:58px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink-2);cursor:pointer}
+.ptab.on{border-color:var(--brand);color:var(--ink);box-shadow:inset 0 -3px 0 var(--brand)}
+.ptab>span:last-child{min-width:0;flex:1}
+.ptab b,.ptab small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptab b{font-size:14px}.ptab small{font-size:12px;color:var(--ink-3)}
+.chip{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:var(--brand-soft);border:1px solid var(--brand-line);font-size:13px}
+.chip b{font-weight:600;color:var(--brand-dark)} .chip span{color:var(--ink-2)}
+
+.choices.one{grid-template-columns:minmax(0,480px)}
+.change input{width:100%;min-width:0;padding:7px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--input);color:var(--ink);font-size:14px;outline:none;user-select:text}
+.change input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.change .sub{color:var(--ink-3);font-size:12.5px}
+.adv{max-width:980px;margin-top:18px}
+body.real .demoOnly{display:none}
+body:not(.real) .realOnly{display:none}
+
+/* burn / send */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:7px 10px;margin:12px 0 0}
+.kv dt{color:var(--ink-3)} .kv dd{margin:0;font-weight:500}
+.change{display:grid;grid-template-columns:200px minmax(0,1fr) auto minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:12px}
+.change > div:nth-child(4n+3){justify-self:center;text-align:center}
+.change .cp{padding:6px 12px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.change .cp:disabled{opacity:.4;cursor:default}
+.change .h{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.change .old{color:var(--ink-2);text-decoration:line-through}
+.change .new{font-weight:600;color:var(--brand-dark)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#B4B2BC}
+.dot.ok{background:var(--ok)} .dot.warn{background:#D58A00} .dot.bad{background:var(--bad)}
+.progress{height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:14px;display:none}
+.progress.on{display:block}
+.progress i{display:block;width:35%;height:100%;background:var(--brand);border-radius:99px;animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{0%{margin-left:-35%}100%{margin-left:100%}}
+.done{text-align:center;padding:38px 22px}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.done .tick svg{width:28px;height:28px}
+.done h2{font-size:18px}
+.overlay{position:fixed;inset:0;background:var(--scrim);display:none;place-items:center;z-index:5}
+.overlay.on{display:grid}
+.overlay .box{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:22px 28px;min-width:340px;text-align:center;font-weight:500}
+.overlay .progress{display:block}
+.overlay .meter{display:none;margin-top:14px}
+.overlay.count .progress{display:none} .overlay.count .meter{display:block}
+.overlay .sub{font-weight:400;color:var(--ink-2);font-size:12.5px;margin-top:4px;font-variant-numeric:tabular-nums}
+
+.vbtn{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;font-size:13px;color:var(--brand-dark);background:var(--brand-soft);border-color:var(--brand-line);white-space:nowrap}
+.vbtn:hover{background:var(--btn);border-color:var(--btn);color:#fff}
+.vbtn svg{width:16px;height:16px}
+td:has(.vbtn){vertical-align:middle;width:1%}
+
+/* home */
+.home{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px}
+.hcard{padding:30px 30px 28px;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:left;color:inherit;font:inherit}
+.hcard:hover{transform:translateY(-2px);border-color:var(--brand)}
+.hcard .art{width:100%;height:150px;border-radius:10px;background:var(--brand-soft);display:grid;place-items:center;margin-bottom:22px;color:var(--brand)}
+.hcard .art svg{width:230px;height:104px}
+.hcard h2{font-size:19px;margin:0 0 6px}
+.hcard p{margin:0 0 20px;color:var(--ink-2);font-size:14.5px}
+.hcard .btn{margin-top:auto;padding:11px 20px;font-size:15px}
+.flow{stroke-dasharray:4 7;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+
+/* burn animation */
+.burnfx{display:none;align-items:center;gap:22px;margin-top:18px;padding:16px 18px;border-radius:10px;background:var(--card-2);border:1px solid var(--line)}
+.burnfx.on{display:flex}
+.discwrap{position:relative;width:112px;height:112px;flex:none}
+.disc{position:absolute;inset:8px;border-radius:50%;background:conic-gradient(from 0deg,#d9d3ea,#fbf8ff,#b59be6,#efe9fb,#8f7dc8,#fbf8ff,#c9b6f0,#efe9fb,#d9d3ea);animation:spin 1.1s linear infinite;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.disc::before{content:"";position:absolute;inset:31%;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.disc::after{content:"";position:absolute;inset:43%;border-radius:50%;background:var(--card-2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.discwrap svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.discwrap circle{fill:none;stroke-width:5}
+.discwrap .rt{stroke:var(--track)} .discwrap .rp{stroke:var(--brand);stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.laser{position:absolute;right:16px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#ff5a4d;box-shadow:0 0 10px 3px rgba(255,90,77,.7);animation:laser .35s ease-in-out infinite alternate}
+@keyframes laser{from{opacity:.55;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.burnfx .t{font-weight:600;font-size:15px} .burnfx .p{font-size:26px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--brand-dark)}
+
+/* viewer (always dark, like any image viewer) */
+.viewer{position:fixed;inset:0;z-index:9;background:#0b0a0d;color:#e9e7ee;display:none;flex-direction:column}
+.viewer.on{display:flex}
+.vtext{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:0 12%;color:#b9b5c4;font-size:15px;line-height:1.5}
+.vtext.on{display:flex}
+.vbar{display:flex;align-items:center;gap:14px;padding:11px 18px;border-bottom:1px solid #2a2731;background:#141218}
+.vbar .who{display:flex;flex-direction:column;line-height:1.3;margin-right:auto}
+.vbar .who span{color:#a09bad;font-size:12.5px}
+.vbar .btn{background:#221f29;border-color:#3a3644;color:#f1eff5}
+.vbar .btn:hover{background:#2c2835;border-color:#4a4557}
+.vnote{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:#3a2c10;color:#f0bc62}
+.vmain{flex:1;min-height:0;display:flex}
+.vseries{width:210px;flex:none;border-right:1px solid #2a2731;overflow:auto;padding:10px;background:#100e13}
+.vseries button{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:8px;color:#cfcbd9;padding:9px 11px;margin-bottom:4px}
+.vseries button:hover{background:#1c1922}
+.vseries button.on{background:#2c2040;border-color:#4b3470;color:#fff}
+.vhead{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8c8799;padding:10px 11px 6px}
+.vseries small{display:block;color:#8c8799;font-size:12px}
+.vstage{flex:1;min-width:0;position:relative;display:grid;place-items:center;background:#000;overflow:hidden}
+.vstage canvas{height:100%;max-width:100%;aspect-ratio:1;object-fit:contain;image-rendering:auto}
+.vo{position:absolute;font:12px/1.45 Consolas,"SF Mono",monospace;color:#d8d5df;text-shadow:0 0 3px #000;white-space:pre;pointer-events:none}
+.vo.tl{left:14px;top:12px} .vo.tr{right:14px;top:12px;text-align:right} .vo.bl{left:14px;bottom:12px} .vo.br{right:14px;bottom:12px;color:#f0bc62;font-weight:700}
+.vgrid{flex:1;min-width:0;overflow:auto;padding:16px 18px 24px;display:none;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;align-content:start;background:#060508}
+.vgrid.on{display:grid}
+.vgrid .ghead{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:2px 2px 6px;color:#e9e7ee;font-weight:600;font-size:15px}
+.vgrid .ghead span{color:#8c8799;font-weight:400;font-size:12.5px}
+.seg{margin-left:auto;display:flex;border:1px solid #3a3644;border-radius:8px;overflow:hidden}
+.seg button{background:#141218;border:0;color:#a09bad;padding:6px 13px;font-size:12.5px;font-weight:600}
+.seg button.on{background:#7b2cbf;color:#fff}
+.vgrid.aslist{display:none} .vgrid.aslist.on{display:block}
+.vgrid.aslist .ghead{margin-bottom:10px}
+.vlist{width:100%;border-collapse:collapse;background:#141218;border:1px solid #2a2731;border-radius:8px;overflow:hidden;color:#d8d5df;font-size:13px}
+.vlist th{background:#1c1922;color:#8c8799;border-bottom:1px solid #2a2731;padding:9px 14px;border-radius:0}
+.vlist td{border-bottom:1px solid #221f29;padding:8px 14px;vertical-align:middle}
+.vlist tr.thumb{display:table-row;cursor:pointer;background:none;border:0;border-radius:0;padding:0;font-size:13px;color:inherit}
+.vlist tr.thumb:hover td{background:#221c2e;color:#fff}
+.vlist .open{color:#c9a8f5;font-weight:600}
+.thumb{background:#141218;border:1px solid #2a2731;border-radius:8px;padding:6px 6px 5px;color:#a09bad;font-size:12px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.thumb:hover{border-color:#a46bf0;color:#fff;background:#1c1922}
+.thumb canvas{width:100%;aspect-ratio:1;border-radius:4px;background:#000;display:block}
+.vstage.off,.vfoot.off{display:none}
+.vfoot{display:flex;align-items:center;gap:18px;padding:10px 18px;border-top:1px solid #2a2731;background:#141218;font-size:12.5px;color:#a09bad}
+.vfoot input[type=range]{accent-color:#a46bf0}
+.vfoot #vSlider{flex:1}
+.vfoot label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="brand">
+    <img class="l-light" src="assets/logo.png" alt="{{logo_alt}}"><img class="l-dark" src="assets/logo-dark.png" alt="{{logo_alt}}">
+    <div class="product">{{caption}}</div>
+  </div>
+  <nav class="nav" id="nav">
+    <a data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a data-page="burn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Burn a disc</a>
+    <a data-page="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Import a disc</a>
+    <a data-page="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 7h12M6 12h12M6 17h8"/></svg>Activity log</a>
+    <a data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Connection settings</a>
+  </nav>
+  <div class="foot"><span>Version <span id="ver">-</span></span><button id="themeBtn">Light</button></div>
+</aside>
+
+<main class="main">
+  <div class="demobar" id="demobar">Demonstration build. Search, retrieve, import and send use made-up test data; nothing is sent to or fetched from {{remote}}.</div>
+  <div class="top"><h1 id="title"></h1><p id="subtitle"></p></div>
+
+  <!-- ================= HOME ================= -->
+  <div class="page" id="p-home">
+    <div class="body">
+      <div class="home">
+        <button class="card hcard" id="homeBurn">
+          <div class="art"><svg viewBox="0 0 230 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 74h44a17 17 0 0 0 2-33.9A24 24 0 0 0 30 36a19 19 0 0 0 0 38z"/>
+            <path class="flow" d="M98 55h34"/><path d="m128 46 9 9-9 9"/>
+            <circle cx="184" cy="55" r="34"/><circle cx="184" cy="55" r="9"/><path d="M184 31a24 24 0 0 1 24 24" opacity=".55"/>
+          </svg></div>
+          <h2>Burn a disc</h2>
+          <p>Get a patient's images from {{remote}} and put them on a CD or DVD to hand over.</p>
+          <span class="btn primary">Burn a disc</span>
+        </button>
+        <button class="card hcard" id="homeImport">
+          <div class="art"><svg viewBox="0 0 230 104" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="46" cy="55" r="34"/><circle cx="46" cy="55" r="9"/><path d="M46 31a24 24 0 0 1 24 24" opacity=".55"/>
+            <path class="flow" d="M98 55h34"/><path d="m128 46 9 9-9 9"/>
+            <path d="M156 74h44a17 17 0 0 0 2-33.9A24 24 0 0 0 156 36a19 19 0 0 0 0 38z"/>
+          </svg></div>
+          <h2>Import a disc</h2>
+          <p>Read a disc a patient has brought in and send the images into {{remote}}.</p>
+          <span class="btn primary">Import a disc</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BURN ================= -->
+  <div class="page" id="p-burn">
+    <ol class="steps" id="steps-burn"><li><span class="n">1</span>Source</li><li><span class="n">2</span>Review</li><li><span class="n">3</span>Burn</li><li><span class="n">4</span>Verify</li></ol>
+    <div class="body">
+      <section class="view" id="v1">
+        <div class="choices one" id="srcChoices">
+          <div class="card choice">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/></svg></div>
+            <h2>Exam download</h2>
+            <p>Use the zip file saved from the exam list with <b>Download files</b>.</p>
+            <div class="go row"><button class="btn primary" id="pickZip">Choose zip file</button><button class="link" id="pickFolder">or choose a folder</button></div>
+          </div>
+          <div class="card choice" id="searchCard" style="display:none">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></div>
+            <h2>Search {{remote}} <span class="pill demo demoOnly" style="vertical-align:2px;margin-left:6px">Test data</span></h2>
+            <p>Find the study by patient, accession number or date and retrieve it directly.</p>
+            <div class="go"><button class="btn primary" id="openSearch">Search</button></div>
+          </div>
+        </div>
+        <div id="srcError"></div>
+        <div class="hint">Images are checked and copied to a temporary folder on this computer, then removed when the program closes.</div>
+      </section>
+
+      <section class="view" id="v1s">
+        <div class="card pad gap">
+          <div class="fields">
+            <label class="f">Patient name<input id="qName" placeholder="Any"></label>
+            <label class="f">Patient ID<input id="qId" placeholder="Any"></label>
+            <label class="f">Accession number<input id="qAcc" placeholder="Any"></label>
+            <label class="f">Study date<select id="qDate"><option>Any date</option><option>Today</option><option>Last 7 days</option><option>Last 12 months</option></select></label>
+          </div>
+          <div class="actions" style="margin-top:14px"><button class="btn left" id="searchBack">Back</button><button class="btn primary" id="doSearch">Search</button></div>
+        </div>
+        <div id="searchError"></div>
+        <div class="card" id="resultsCard" style="display:none">
+          <table><thead><tr><th class="chk"><input type="checkbox" id="resAll" title="Select all"></th><th>Patient</th><th>Study</th><th>Type</th><th class="num">Images</th><th class="num">Size</th></tr></thead><tbody id="resultRows" class="sel"></tbody></table>
+        </div>
+        <div class="actions" id="retrieveBar" style="display:none"><span class="muted left" id="pickedText"></span><button class="btn primary" id="retrieve" disabled>Retrieve selected</button></div>
+      </section>
+
+      <section class="view" id="v2">
+        <div id="reviewBanners"></div>
+        <div class="tiles">
+          <div class="card tile"><div class="k">Patients</div><div class="v" id="tPatients">-</div></div>
+          <div class="card tile"><div class="k">Studies</div><div class="v" id="tStudies">-</div></div>
+          <div class="card tile"><div class="k">Images</div><div class="v" id="tImages">-</div></div>
+          <div class="card tile"><div class="k">Size</div><div class="v" id="tSize">-</div></div>
+        </div>
+        <div class="card pad cap gap">
+          <div class="row"><h2 style="margin:0">Disc needed: <span id="media">-</span></h2><span class="muted small" style="margin-left:auto" id="capText"></span></div>
+          <div class="bar"><i id="capBar" style="width:0"></i></div>
+        </div>
+        <div class="card"><table><thead><tr><th>Patient</th><th>Study</th><th>Type</th><th class="num">Series</th><th class="num">Images</th><th class="num">Size</th><th></th></tr></thead><tbody id="studyRows" class="sel"></tbody></table></div>
+        <details id="skippedBox"><summary id="skippedSum"></summary><ul id="skippedList" class="sel"></ul></details>
+        <div class="actions"><button class="btn left" id="back1">Choose a different source</button><button class="btn primary" id="prepare">Prepare disc</button></div>
+      </section>
+
+      <section class="view" id="v3">
+        <div id="burnBanners"></div>
+        <div class="two">
+          <div class="card pad">
+            <h2>Disc contents</h2>
+            <div class="muted small">Ready. Burn it to a disc, or save it as a disc image file. Nothing has been written yet.</div>
+            <dl class="kv"><dt>Source</dt><dd id="bSource" class="sel">-</dd><dt>Images</dt><dd id="bImages">-</dd><dt>Size</dt><dd id="bSize">-</dd><dt>Format</dt><dd>DICOM disc with index</dd><dt>Viewer</dt><dd id="bViewer">-</dd></dl>
+          </div>
+          <div class="card pad">
+            <div class="row"><h2 style="margin:0">Disc burner</h2><button class="link" id="refresh" style="margin-left:auto">Check again</button></div>
+            <dl class="kv"><dt>Drive</dt><dd id="dName">-</dd><dt>Disc</dt><dd id="dState"><span class="dot"></span>Checking</dd></dl>
+            <div class="burnfx" id="burnProg">
+              <div class="discwrap"><svg viewBox="0 0 112 112"><circle class="rt" cx="56" cy="56" r="52"/><circle class="rp" id="burnRing" cx="56" cy="56" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="disc"></div><div class="laser"></div></div>
+              <div><div class="t">Burning the disc</div><div class="p" id="burnPct"></div><div class="muted small" id="burnEta"></div><div class="muted small">Do not remove the disc or close the program.</div><button class="btn" id="burnCancel" style="margin-top:10px;display:none">Cancel the burn</button></div>
+            </div>
+            <div class="muted small" id="burnNote" style="margin-top:10px"></div>
+            <div class="small" id="secNote" style="margin-top:10px;display:none"><span style="color:var(--warn)" id="secText"></span><div style="margin-top:6px"><button class="link" id="secOpen">Open Windows Security</button> &nbsp; <button class="link" id="secHelp">How to allow this program</button> &nbsp; <button class="link" id="secDone">I have allowed it - hide this</button></div><div class="muted" id="secSteps" style="display:none;margin-top:8px"></div></div>
+          </div>
+        </div>
+        <div class="actions"><button class="btn left" id="back2">Back</button><button class="btn" id="saveIso" title="Saves the same contents as one .iso file. Needs no burner.">Save as disc image (.iso)</button><button class="btn primary" id="burn" disabled>Burn disc</button></div>
+      </section>
+
+      <section class="view" id="v4">
+        <div class="card done">
+          <div class="tick" id="doneIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+          <h2 id="doneTitle">Checking the disc</h2>
+          <p class="muted" id="doneText">Reading the disc back and comparing every file.</p>
+          <div class="progress on" id="verProg" style="max-width:320px;margin:16px auto 0"><i></i></div>
+          <ul id="doneProblems" class="sel small muted" style="text-align:left;max-width:520px;margin:14px auto 0"></ul>
+        </div>
+        <div class="actions">
+          <button class="btn ibtn left" id="ejectBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 4.5 14h15z"/><path d="M5 19h14"/></svg><span id="ejectText">Eject disc</span></button>
+          <button class="btn ibtn" id="viewDisc" disabled style="margin-right:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View disc</button>
+          <button class="btn" id="recheck" style="display:none">Check the disc again</button>
+          <button class="btn" id="backBurn" title="The same prepared disc: burn it, or save it again">Back - burn or save this disc again</button>
+          <button class="btn primary" id="again">Burn another disc</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= IMPORT ================= -->
+  <div class="page" id="p-import">
+    <ol class="steps" id="steps-import"><li><span class="n">1</span>Read disc</li><li><span class="n">2</span>Match patient</li><li><span class="n">3</span>Send</li><li><span class="n">4</span>Done</li></ol>
+    <div class="body">
+      <section class="view" id="i1">
+        <div class="card choice" style="max-width:480px">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+          <h2>Read a patient's disc</h2>
+          <p>Insert the disc the patient brought in, then choose the disc drive. A folder of images works too.</p>
+          <div class="go"><button class="btn primary" id="readDisc">Choose disc or folder</button></div>
+        </div>
+        <div id="impError" style="margin-top:18px"></div>
+      </section>
+
+      <section class="view" id="i2">
+        <div id="impBanners"></div>
+        <div class="card gap"><table><thead><tr><th class="chk"><input type="checkbox" id="impAll" title="Select all"></th><th>On the disc</th><th>Study</th><th>Type</th><th class="num">Images</th><th class="num">Size</th><th></th></tr></thead><tbody id="impRows" class="sel"></tbody></table></div>
+        <div class="card pad gap">
+          <div class="row"><h2 style="margin:0" id="findTitle">Find this patient in {{remote}}</h2><span class="pill demo demoOnly">Test data</span></div>
+          <div class="muted small" id="impPickedText" style="margin-top:6px"></div>
+          <div class="chips sel" id="impPicked"></div>
+          <div class="fields" id="findFields" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;margin-top:12px">
+            <label class="f">Patient name<input id="mName"></label>
+            <label class="f">Date of birth<input id="mDob"></label>
+            <button class="btn" id="mSearch">Search</button>
+          </div>
+        </div>
+        <div class="ptabs" id="patTabs" style="display:none"></div>
+        <div class="card gap" id="matchCard" style="display:none"><table><thead><tr><th class="chk"></th><th>{{remote}} patient</th><th>Date of birth</th><th>Match</th></tr></thead><tbody id="matchRows" class="sel"></tbody></table></div>
+        <div class="card pad" id="changeCard" style="display:none">
+          <div class="row"><h2 style="margin:0">What will be sent</h2><button class="link" id="tagEdit" style="margin-left:auto">Edit details</button></div>
+          <div class="muted small">The images are relabelled so they file under the {{remote}} patient. The disc itself is not changed, and the original values are kept in the activity log.</div>
+          <div class="change" id="changeGrid"></div>
+        </div>
+        <div id="sendFail" style="margin-top:14px"></div>
+        <div class="actions"><button class="btn left" id="impBack">Read a different disc</button><span id="impNeed" class="small" style="display:none;color:var(--warn);margin-right:12px">One thing left: enter the patient ID (MRN) with Edit details. The ID on the disc is not carried over, because another site's ID is usually wrong here.</span><button class="btn primary" id="impSend" disabled>Send to {{remote}}</button></div>
+      </section>
+
+      <section class="view" id="i3">
+        <div class="card pad">
+          <div class="row"><h2 style="margin:0" id="sendTitle">Sending</h2><span class="muted small" style="margin-left:auto" id="sendCount"></span></div>
+          <div class="meter"><i id="sendBar" style="width:0"></i></div>
+          <div class="muted small">Keep the program open until this finishes.</div>
+        </div>
+        <div class="card" style="margin-top:16px"><table><thead><tr><th>Study</th><th class="num">Images</th><th>Status</th></tr></thead><tbody id="sendRows"></tbody></table></div>
+      </section>
+
+      <section class="view" id="i4">
+        <div class="card done">
+          <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+          <h2>Images sent</h2>
+          <p class="muted" id="impDoneText"></p>
+          <p class="muted small" id="impRoute"></p>
+          <ul id="impProblems" class="sel small muted" style="text-align:left;max-width:560px;margin:14px auto 0"></ul>
+        </div>
+        <div class="muted" id="impMoreText" style="margin-top:14px"></div>
+        <div class="actions"><button class="btn left" id="impAgain">Import a different disc</button><button class="btn primary" id="impMore">Send more from this disc</button></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= LOG ================= -->
+  <div class="page" id="p-log">
+    <div class="body">
+      <div class="card pad" style="max-width:980px;margin-bottom:16px"><div class="row" style="align-items:center;gap:14px">
+        <div style="flex:1;min-width:0"><b>Help from {{support}}</b><div class="muted small">Saves the last 24 hours of this program's records as one file to send to {{support}}. The file is locked: only {{support}} can open it.</div><div id="diagMsg" class="small" style="margin-top:6px"></div></div>
+        <button class="btn" id="diagExport">Save a file for Support</button></div></div>
+      <div class="card" style="max-width:980px"><table><thead><tr><th>Time</th><th>Action</th><th>Patient</th><th>Detail</th><th>Result</th></tr></thead><tbody id="logRows" class="sel"></tbody></table></div>
+      <p class="muted small demoOnly" style="max-width:980px;margin-top:12px">Earlier rows are examples. Actions you take in this session are added to the top.</p>
+      <p class="muted small realOnly" style="max-width:980px;margin-top:12px">Kept on this computer only. Newest first.</p>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS ================= -->
+  <div class="page" id="p-settings">
+    <div class="body">
+      <div class="two" style="max-width:980px">
+        <div class="card pad">
+          <div class="row"><h2 style="margin:0">{{gateway_title}}</h2><span class="pill demo demoOnly">Test data</span></div>
+          <div class="muted small">Where this computer searches for studies and sends imported images.</div>
+          <div class="fields two" style="margin-top:14px">
+            <label class="f" style="grid-column:1/3">Gateway address<input id="sHost"></label>
+            <label class="f">Port<input id="sPort"></label>
+            <label class="f">Gateway name (AE title)<input id="sGwAe"></label>
+          </div>
+          <div class="row" style="margin-top:16px"><button class="btn" id="testConn">Test connection</button><span id="connState" class="small"></span></div>
+        </div>
+        <div class="card pad">
+          <h2>This computer</h2>
+          <div class="muted small">How the gateway recognises this workstation. It must be registered on the gateway with the same details.</div>
+          <div class="fields two" style="margin-top:14px">
+            <label class="f">Workstation name (AE title)<input id="sLocalAe"></label>
+            <label class="f">Receiving port<input id="sLocalPort"></label>
+            <label class="f" style="grid-column:1/3">Disc burner<select id="sBurner"><option value="">First burner that is ready</option></select></label>
+          </div>
+          <label class="row small demoOnly" style="margin-top:16px;color:var(--ink-2)"><input type="checkbox" checked disabled> An image viewer is put on every disc <span class="pill demo">Test data</span></label>
+          <label class="row small realOnly" style="margin-top:16px;color:var(--ink-2)"><input type="checkbox" id="sViewer" disabled> Put the image viewer on every disc <span class="pill" id="sViewerState">Checking</span></label>
+        </div>
+      </div>
+      <div class="card pad adv">
+        <div class="row"><h2 style="margin:0">Advanced</h2><span class="pill demo demoOnly">Test data</span></div>
+        <div class="muted small">Direct retrieval from {{remote}} is a fallback for when an exam download is not available. The code that switches it on for this computer comes from {{support}}.</div>
+        <div class="row" style="margin-top:14px;align-items:flex-end">
+          <label class="f" id="advCodeWrap" style="width:220px">Support code<input id="advCode" autocomplete="off"></label>
+          <button class="btn" id="advBtn">Turn on</button>
+          <span id="advState" class="small" style="margin-left:6px;padding-bottom:10px"></span>
+        </div>
+        <div class="small" id="advMsg" style="margin-top:8px;color:var(--bad)"></div>
+      </div>
+      <div class="actions savebar" id="saveBar" style="max-width:980px"><span id="saveHint" class="left">All connection settings are saved.</span><span id="saveState" class="small"></span><button class="btn" id="saveSettings">Save settings</button></div>
+    </div>
+  </div>
+</main>
+
+<div class="overlay" id="sure"><div class="box" style="max-width:460px;text-align:left"><div style="font-size:17px;font-weight:600">Burn this disc now?</div>
+  <div class="muted" style="margin:10px 0 4px;font-weight:400;line-height:1.5" id="sureText"></div>
+  <div class="actions" style="margin-top:16px"><button class="btn left" id="sureNo">No, go back</button><button class="btn primary" id="sureYes">Yes, burn the disc</button></div></div></div>
+<div class="overlay" id="leave"><div class="box" style="max-width:480px;text-align:left"><div style="font-size:17px;font-weight:600">Save your changes?</div>
+  <div class="muted" style="margin:10px 0 4px;font-weight:400;line-height:1.5">You changed the connection settings and have not saved them. Until they are saved, searching and sending still use the old settings.</div>
+  <div class="actions" style="margin-top:16px"><button class="btn left" id="leaveStay">Stay on this page</button><button class="btn" id="leaveDrop">Leave without saving</button><button class="btn primary" id="leaveSave">Save and continue</button></div></div></div>
+<div class="overlay" id="busy"><div class="box"><span id="busyText">Working</span><div class="sub" id="busySub"></div><div class="progress"><i></i></div><div class="meter"><i id="busyBar" style="width:0"></i></div></div></div>
+
+<div class="viewer" id="viewer">
+  <div class="vbar"><div class="who"><b id="vPatient"></b><span id="vStudy"></span></div><span class="vnote" id="vNote">Demo viewer - simulated images, not patient data</span><button class="btn" id="vMode">All images</button><button class="btn" id="vClose">Close</button></div>
+  <div class="vmain">
+    <div class="vseries" id="vSeries"></div>
+    <div class="vgrid" id="vGrid"></div>
+    <div class="vstage" id="vStage"><canvas id="vCanvas" width="512" height="512"></canvas>
+      <div class="vo tl" id="vTL"></div><div class="vo tr" id="vTR"></div><div class="vo bl" id="vBL"></div><div class="vo br" id="vBR">SIMULATED IMAGE</div><div class="vtext" id="vText"></div></div>
+  </div>
+  <div class="vfoot" id="vFoot"><span id="vCount" style="min-width:110px"></span><input type="range" id="vSlider" min="0" max="0" value="0"><label>Brightness<input type="range" id="vB" min="50" max="180" value="100"></label><label>Contrast<input type="range" id="vC" min="50" max="220" value="100"></label></div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const size = b => b >= 1e9 ? (b/1e9).toFixed(2)+" GB" : b >= 1e6 ? (b/1e6).toFixed(1)+" MB" : Math.max(1,Math.round(b/1e3))+" KB";
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const now = () => new Date().toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
+const CD = 7e8, DVD = 4.7e9;
+const mediaFor = b => b*1.03 <= CD ? "CD" : b*1.03 <= DVD ? "DVD" : "TOO LARGE";
+const ICON = {
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17v.2"/></svg>',
+  bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16v.2"/></svg>'
+};
+const banner = (kind, title, detail) => `<div class="banner ${kind}">${ICON[kind] || ICON.bad}<div>${esc(title)}${detail ? `<small>${detail}</small>` : ""}</div></div>`;
+
+/* ================= test data (all made up) ================= */
+const P1 = {patient_name:"TEST PATIENT ONE", patient_id:"PAT000123", birth_date:"04/07/1961"};
+const ARCHIVE = [
+  {...P1, study_date:"28/11/2026", description:"CT CHEST W CONTRAST", accession:"ACC0045871", modality:"CT", series:6, images:388, bytes:226.1e6},
+  {...P1, study_date:"28/11/2026", description:"XR CHEST 2 VIEWS", accession:"ACC0045869", modality:"CR", series:2, images:24, bytes:5.3e6},
+  {...P1, study_date:"14/03/2025", description:"MR BRAIN WO CONTRAST", accession:"ACC0031207", modality:"MR", series:9, images:612, bytes:418.4e6},
+  {...P1, study_date:"02/09/2024", description:"US ABDOMEN COMPLETE", accession:"ACC0022954", modality:"US", series:1, images:46, bytes:61.2e6},
+  {patient_name:"TEST PATIENT TWO", patient_id:"PAT000456", birth_date:"19/02/1978", study_date:"30/11/2026", description:"XR KNEE 3 VIEWS LEFT", accession:"ACC0045990", modality:"DX", series:1, images:3, bytes:28.7e6}
+];
+const OUTSIDE_DISC = {source:"Disc (E:)", patients:1, skipped:[], studies:[
+  {patient_name:"TEST PATIENT ONE", patient_id:"OUT-448102", birth_date:"04/07/1961", study_date:"11/06/2026", description:"CT ABDOMEN PELVIS W CONTRAST", accession:"A7731-22", modality:"CT", series:5, images:356, bytes:198.4e6},
+  {patient_name:"TEST PATIENT ONE", patient_id:"OUT-448102", birth_date:"04/07/1961", study_date:"11/06/2026", description:"XR ABDOMEN 1 VIEW", accession:"A7731-21", modality:"DX", series:1, images:2, bytes:14.9e6}]};
+const PATIENTS = [
+  {name:"TEST PATIENT ONE", id:"PAT000123", dob:"04/07/1961", match:"Name and date of birth", tone:"ok"},
+  {name:"TEST PATIENT ONA", id:"PAT000987", dob:"04/07/1967", match:"Similar name only", tone:"warn"}];
+const LOG = [
+  {t:"09:42", action:"Burn", patient:"TEST PATIENT TWO", detail:"XR KNEE 3 VIEWS LEFT - 3 images, CD", result:"Verified"},
+  {t:"09:15", action:"Import", patient:"TEST PATIENT THREE", detail:"MR LUMBAR SPINE - 184 images sent", result:"Sent"},
+  {t:"08:51", action:"Burn", patient:"TEST PATIENT FOUR", detail:"CT HEAD WO CONTRAST - 142 images, CD", result:"Failed check, reburned"}];
+const addLog = (action, patient, detail, result) => { LOG.unshift({t:now(), action, patient, detail, result}); call("log_add", action, patient, detail, result); };
+const total = (list, k) => list.reduce((a, x) => a + x[k], 0);
+[...ARCHIVE, ...OUTSIDE_DISC.studies].forEach(s => { s.study_uid = "demo." + s.accession; });
+const DEMO_SETTINGS = {gateway_host:"10.20.30.40", gateway_port:104, gateway_ae:"{{gateway_ae}}", local_ae:"FRONTDESK01", local_port:1004, direct_retrieval:false};
+try { DEMO_SETTINGS.direct_retrieval = localStorage.getItem("discSearchOn") === "1"; } catch (e) {}
+const ADV_DEMO_CODE = "{{code_prefix}}-4821";                      // demo only; the desktop program checks the code itself
+const makeSummary = (source, studies, skipped) => { const bytes = total(studies, "bytes");
+  return {source, images: total(studies, "images"), bytes, media: mediaFor(bytes), cd_bytes: CD, dvd_bytes: DVD,
+          patients: new Set(studies.map(s => s.patient_id)).size, studies, skipped: skipped || []}; };
+
+/* ================= bridge to the Python engine =================
+   Real engine methods are used when the program runs as a desktop window and the
+   source is a real file. Anything not built yet falls back to the test data. */
+let demoDisc = false;
+const demo = {
+  version: async () => ({ok:true, version:"demo"}),
+  pick_zip: async () => ({ok:true, path:"C:\\Downloads\\exam_files.zip"}),
+  pick_folder: async () => ({ok:true, path: demoDisc ? "E:\\" : "C:\\Downloads\\exam_files"}),
+  inspect: async () => { await wait(700); return {ok:true, summary: demoDisc
+      ? makeSummary(OUTSIDE_DISC.source, OUTSIDE_DISC.studies)
+      : makeSummary("exam_files.zip", ARCHIVE.slice(0, 2), [{file:"report.pdf", reason:"not a DICOM file"}])}; },
+  build: async () => { await wait(900); return {ok:true, images:S.summary.images, bytes:Math.round(S.summary.bytes*1.002), files:S.summary.images+2, left_out:[]}; },
+  drives: async () => { await wait(400); return {ok:true, drives:[{index:0, name:"HL-DT-ST DVDRAM GP65NB60", letters:["E:\\"],
+      status:{ready:true, blank:true, free_bytes: S.summary && S.summary.media === "DVD" ? 4.7e9 : 7.02e8}}]}; },
+  burn: async () => { await wait(DEMO_BURN_MS); return {ok:true, letter:"E:\\"}; },
+  verify: async () => { await wait(1800); return {ok:true, problems:[], files:S.built.files, images:S.built.images}; },
+  eject: async () => { await wait(900); return {ok:true}; },
+  reset: async () => ({ok:true}),
+  save_iso: async () => { await wait(1500); return {ok:true, path:"C:\\Users\\frontdesk\\Documents\\{{disc_title}} 2026-12-03 2040.iso", bytes:Math.round(S.built.bytes*1.01), images:S.built.images, problems:[]}; },
+  settings_get: async () => ({ok:true, settings:{...DEMO_SETTINGS}}),
+  settings_save: async f => { await wait(300); Object.assign(DEMO_SETTINGS, f); return {ok:true, settings:{...DEMO_SETTINGS}}; },
+  test_connection: async () => { await wait(1000); return {ok:true, message:"Gateway answered (test data)"}; },
+  set_direct_retrieval: async (on, code) => {
+    if (on && String(code).trim().toUpperCase() !== ADV_DEMO_CODE) return {ok:false, error:"That code was not recognised. Check it with {{support}}."};
+    DEMO_SETTINGS.direct_retrieval = !!on; try { localStorage.setItem("discSearchOn", on ? "1" : "0"); } catch (e) {}
+    LOG.unshift({t:now(), action:"Settings", patient:"-", detail:`Direct retrieval turned ${on ? "on" : "off"} on this computer`, result:"Changed"});
+    return {ok:true, on:!!on}; },
+  log_add: async () => ({ok:true}), burn_progress: async () => ({ok:true}),
+  diag_ui: async () => ({ok:true}), diag_js: async () => ({ok:true}),
+  support_export: async () => { await wait(900); return {ok:true, name:"Disc Utility support file FRONTDESK01 2026-12-04 1430.zip", path:"", bytes:1.4e6}; },
+  log_list: async () => ({ok:true, rows:LOG}),
+  search: async q => { await wait(900);
+    const n = (q.name || "").trim().toUpperCase(), id = (q.patient_id || "").trim().toUpperCase(), acc = (q.accession || "").trim().toUpperCase();
+    let hits = ARCHIVE.filter(s => (!n || s.patient_name.includes(n)) && (!id || s.patient_id.includes(id)) && (!acc || s.accession.includes(acc)));
+    if (!hits.length) {                                  // demo only: whatever was typed comes back as a made-up patient
+      const who = {patient_name: n || "TEST PATIENT", patient_id: id || "PAT000999", birth_date: "12/05/1970"};
+      hits = [
+        {...who, study_date:"01/12/2026", description:"CT ABDOMEN PELVIS W CONTRAST", accession: acc || "ACC0046001", modality:"CT", series:5, images:342, bytes:201.6e6},
+        {...who, study_date:"01/12/2026", description:"XR CHEST 2 VIEWS", accession:"ACC0046002", modality:"CR", series:2, images:2, bytes:17.8e6},
+        {...who, study_date:"09/08/2026", description:"MR KNEE WO CONTRAST RIGHT", accession:"ACC0040318", modality:"MR", series:7, images:214, bytes:96.3e6}];
+      hits.forEach(s => { s.study_uid = "demo." + s.accession; });
+    }
+    return {ok:true, studies:hits}; },
+  retrieve: async uids => { const sel = found.filter(s => uids.includes(s.study_uid)), n = total(sel, "images");
+    await countUp("", n, 2600, d => PROG && PROG(d, n));
+    return {ok:true, summary: makeSummary("{{remote}} search", sel), warnings:[]}; },
+  find_patients: async () => { await wait(800); return {ok:true, patients:PATIENTS}; },
+  send: async job => { await countUp("", job.images, 3800, d => PROG && PROG(d, job.images)); return {ok:true, sent:job.images, changed:job.images, failed:[], route:{workstation:"DISCUTILITY", gateway:"{{gateway_ae}}", address:"test data"}}; }
+};
+let PROG = null;                                         // whoever is showing a transfer puts its progress function here
+window.onEngineProgress = (done, totalN) => { if (PROG) PROG(done, totalN); };
+function meter(text) { $("busy").classList.add("on", "count"); $("busyText").textContent = text; $("busyBar").style.width = "0"; $("busySub").textContent = ""; }
+const meterTick = (done, totalN) => { $("busyBar").style.width = (totalN ? Math.min(100, 100*done/totalN) : 100) + "%";
+  $("busySub").textContent = totalN ? `${done.toLocaleString()} of ${totalN.toLocaleString()} images` : `${done.toLocaleString()} images`; };
+let bridge = null, SIM = false;
+const DEMO_BURN_MS = 7000;
+const isDemo = name => SIM || bridge === demo || !bridge || typeof bridge[name] !== "function";
+/* The desktop program's engine takes a moment to attach after the window opens, so wait for it
+   properly. Only the stand-alone demo file (or ?demo=1) runs on the made-up data. */
+const DEMO_ONLY = !!window.DEMO_ONLY || /[?&]demo(=1)?(&|$)/.test(location.search);
+const engineUp = () => window.pywebview && window.pywebview.api && typeof window.pywebview.api.version === "function";
+let engineMissing = false;
+const ready = new Promise(res => {
+  if (DEMO_ONLY) return res(null);
+  const t0 = Date.now();
+  const tick = () => { if (engineUp()) return res(window.pywebview.api);
+    if (Date.now() - t0 > 20000) { engineMissing = true; return res(null); }
+    setTimeout(tick, 50); };
+  window.addEventListener("pywebviewready", tick); tick();
+});
+async function call(name, ...args) {
+  if (bridge === null) { bridge = (await ready) || demo; document.body.classList.toggle("real", bridge !== demo);
+    if (bridge !== demo) $("demobar").textContent = "Development build - not for use with patients yet.";
+    if (engineMissing) { $("demobar").textContent = "The screens could not connect to the program's engine, so nothing here is real. Close the program and start it again."; $("demobar").style.background = "var(--bad-soft)"; $("demobar").style.color = "var(--bad)"; } }
+  const target = (SIM || typeof bridge[name] !== "function") ? demo : bridge;
+  try { return await target[name](...args); }
+  catch (e) { return {ok:false, error:String(e && e.message || e)}; }
+}
+function busy(text, sub) { $("busy").classList.remove("count"); $("busyText").textContent = text || ""; $("busySub").textContent = sub || ""; $("busy").classList.toggle("on", !!text); }
+async function countUp(text, n, ms, onTick) {            // determinate progress, used by the simulated transfers
+  if (text) { $("busy").classList.add("on", "count"); $("busyText").textContent = text; }
+  const steps = 40;
+  for (let i = 1; i <= steps; i++) { const done = Math.round(n*i/steps);
+    if (text) { $("busyBar").style.width = (100*i/steps)+"%"; $("busySub").textContent = `${done.toLocaleString()} of ${n.toLocaleString()} images`; }
+    if (onTick) onTick(done, i/steps); await wait(ms/steps); }
+  if (text) $("busy").classList.remove("on", "count");
+}
+
+/* ================= pages ================= */
+const PAGES = {
+  home:{title:"What would you like to do?", sub:"Choose one to get started."},
+  burn:{title:"Burn a disc", sub:"Put a patient's study onto a CD or DVD in standard DICOM format."},
+  import:{title:"Import a disc", sub:"Read a disc a patient has brought in and send the images to {{remote}}."},
+  log:{title:"Activity log", sub:"Every disc burned and every import, with the result."},
+  settings:{title:"Connection settings", sub:"Set once per computer by whoever installs the program."}
+};
+async function page(name) {                   // leaving Connection settings with unsaved changes asks first
+  if (name !== "settings" && $("p-settings").classList.contains("on") && typeof settingsDirty === "function" && settingsDirty()) {
+    const what = await new Promise(res => { $("leave").classList.add("on");
+      const pick = v => () => { $("leave").classList.remove("on"); res(v); };
+      $("leaveStay").onclick = pick("stay"); $("leaveDrop").onclick = pick("drop"); $("leaveSave").onclick = pick("save"); });
+    if (what === "stay") return;
+    if (what === "save" && !(await saveSettingsNow())) return;        // could not be saved: stay and show why
+    if (what === "drop") restoreSettings();
+  }
+  pageNow(name);
+}
+function pageNow(name) {
+  call("diag_ui", "page " + name);
+  Object.keys(PAGES).forEach(p => $("p-"+p).classList.toggle("on", p === name));
+  [...$("nav").children].forEach(a => a.classList.toggle("on", a.dataset.page === name));
+  $("title").textContent = PAGES[name].title; $("subtitle").textContent = PAGES[name].sub;
+  if (name === "log") renderLog();
+}
+[...$("nav").children].forEach(a => a.onclick = () => page(a.dataset.page));
+function step(pg, n, viewId) {
+  call("diag_ui", `${pg} step ${n}`);
+  document.querySelectorAll(`#p-${pg} .view`).forEach(v => v.classList.toggle("on", v.id === viewId));
+  [...$("steps-"+pg).children].forEach((li, i) => { li.className = i+1 === n ? "on" : i+1 < n ? "done" : ""; });
+  document.querySelector(`#p-${pg} .body`).scrollTop = 0;
+}
+const go = n => step("burn", n, "v"+n);
+const studyRow = (x, lead) => `${lead || ""}<td><b>${esc(x.patient_name) || "-"}</b><div class="sub">ID ${esc(x.patient_id) || "-"}${x.birth_date ? " &middot; born " + esc(x.birth_date) : ""}</div></td>
+  <td>${esc(x.description) || "-"}<div class="sub">${esc(x.study_date) || "No date"}${x.accession ? " &middot; " + esc(x.accession) : ""}</div></td>
+  <td>${x.modality ? `<span class="tag">${esc(x.modality)}</span>` : "-"}</td>`;
+
+const setAll = (id, chosen, all) => { const b = $(id); b.checked = all > 0 && chosen === all; b.indeterminate = chosen > 0 && chosen < all; b.disabled = !all; };
+
+/* ================= BURN ================= */
+const S = {summary:null, built:null, drive:null};
+async function choose(kind) {
+  $("srcError").innerHTML = ""; SIM = false; demoDisc = false;
+  const p = await call(kind);
+  if (!p.ok) { $("srcError").innerHTML = `<div style="margin-top:18px">${banner("bad", "Could not open the file chooser", esc(p.error))}</div>`; return; }
+  if (!p.path) return;
+  busy("Checking the images");
+  const r = await call("inspect", p.path);
+  busy("");
+  if (!r.ok) { $("srcError").innerHTML = `<div style="margin-top:18px">${banner("bad", "That source cannot be used", esc(r.error))}</div>`; return; }
+  S.summary = r.summary; renderReview(); go(2);
+}
+$("pickZip").onclick = () => choose("pick_zip");
+$("pickFolder").onclick = () => choose("pick_folder");
+
+/* search and retrieve (test data) */
+let found = [], picked = new Set();
+$("openSearch").onclick = () => { $("resultsCard").style.display = $("retrieveBar").style.display = "none"; step("burn", 1, "v1s"); };
+$("searchBack").onclick = () => go(1);
+$("doSearch").onclick = async () => {
+  $("searchError").innerHTML = "";
+  busy("Searching {{remote}}");
+  const r = await call("search", {name:$("qName").value, patient_id:$("qId").value, accession:$("qAcc").value, date:$("qDate").value});
+  busy("");
+  if (!r.ok) { $("resultsCard").style.display = $("retrieveBar").style.display = "none"; $("searchError").innerHTML = banner("bad", "The search did not work", esc(r.error)); return; }
+  found = r.studies; picked = new Set(); renderResults();
+};
+function renderResults() {
+  $("resultsCard").style.display = ""; $("retrieveBar").style.display = found.length ? "" : "none";
+  $("resultRows").innerHTML = found.length ? found.map((x, i) => `<tr class="pick ${picked.has(i) ? "sel-row" : ""}" data-i="${i}">
+    ${studyRow(x, `<td class="chk"><input type="checkbox" ${picked.has(i) ? "checked" : ""}></td>`)}
+    <td class="num">${x.images ? x.images.toLocaleString() : "-"}</td><td class="num">${x.bytes ? size(x.bytes) : "-"}</td></tr>`).join("")
+    : `<tr><td colspan="6" class="empty">No studies found. Check the spelling or widen the date.</td></tr>`;
+  [...$("resultRows").querySelectorAll("tr.pick")].forEach(tr => tr.onclick = () => { const i = +tr.dataset.i; picked.has(i) ? picked.delete(i) : picked.add(i); renderResults(); });
+  const sel = [...picked].map(i => found[i]);
+  setAll("resAll", picked.size, found.length);
+  $("retrieve").disabled = !sel.length;
+  $("pickedText").textContent = sel.length ? `${sel.length} selected - ${total(sel, "images").toLocaleString()} images${total(sel, "bytes") ? ", " + size(total(sel, "bytes")) : ""}` : "Select the studies to put on the disc.";
+}
+$("resAll").onchange = e => { picked = new Set(e.target.checked ? found.map((_, i) => i) : []); renderResults(); };
+$("retrieve").onclick = async () => {
+  const sel = [...picked].map(i => found[i]), n = total(sel, "images"), simulated = isDemo("retrieve");
+  $("searchError").innerHTML = ""; meter("Retrieving from {{remote}}"); PROG = meterTick;
+  const r = await call("retrieve", sel.map(s => s.study_uid), n);
+  PROG = null; $("busy").classList.remove("on", "count");
+  if (!r.ok) { $("searchError").innerHTML = banner("bad", "The studies could not be retrieved", esc(r.error)); return; }
+  SIM = simulated; S.summary = r.summary; renderReview();
+  if ((r.warnings || []).length) $("reviewBanners").innerHTML += banner("warn", "Some images may be missing", r.warnings.map(esc).join("<br>"));
+  go(2);
+};
+
+function renderReview() {
+  const s = S.summary;
+  $("tPatients").textContent = s.patients; $("tStudies").textContent = s.studies.length;
+  $("tImages").textContent = s.images.toLocaleString(); $("tSize").textContent = size(s.bytes);
+  const tooBig = s.media === "TOO LARGE";
+  $("media").textContent = tooBig ? "too large for one disc" : s.media;
+  const limit = s.media === "CD" ? s.cd_bytes : s.dvd_bytes;
+  const onDisc = s.disc_bytes || s.bytes;
+  $("capBar").style.width = Math.min(100, 100*onDisc/limit) + "%";
+  $("capBar").style.background = tooBig ? "var(--bad)" : "";
+  $("capText").textContent = `${size(onDisc)} of ${size(limit)} (${s.media === "CD" ? "CD" : "DVD"})` + (s.viewer_bytes ? ` - includes the viewer, ${size(s.viewer_bytes)}` : "");
+  let b = "";
+  if (s.patients > 1) b += banner("warn", `This source holds ${s.patients} different patients`, "A disc normally carries one patient. Check before continuing.");
+  if (tooBig) b += banner("bad", "Too large for a single DVD", "Choose fewer exams and try again.");
+  $("reviewBanners").innerHTML = b;
+  $("prepare").disabled = tooBig;
+  $("studyRows").innerHTML = s.studies.map((x, i) => `<tr>${studyRow(x)}<td class="num">${x.series}</td><td class="num">${x.images.toLocaleString()}</td><td class="num">${size(x.bytes)}</td>${viewCell(i)}</tr>`).join("");
+  bindView("studyRows", s.studies);
+  $("skippedBox").style.display = s.skipped.length ? "" : "none";
+  $("skippedSum").textContent = `${s.skipped.length} file${s.skipped.length === 1 ? "" : "s"} not included`;
+  $("skippedList").innerHTML = s.skipped.slice(0, 200).map(k => `<li>${esc(k.file)} - ${esc(k.reason)}</li>`).join("");
+}
+$("back1").onclick = async () => { await call("reset"); SIM = false; go(1); };
+$("prepare").onclick = async () => {
+  busy("Preparing the disc contents");
+  const r = await call("build");
+  busy("");
+  if (!r.ok) { $("reviewBanners").innerHTML = banner("bad", "The disc could not be prepared", esc(r.error)); return; }
+  S.built = r;
+  $("bViewer").innerHTML = isDemo("build") ? 'Included - opens from the disc <span class="pill demo" style="margin-left:6px">Simulated</span>' : (r.viewer ? 'Included - "START - View images" on the disc' : "Not included");
+  $("bSource").textContent = S.summary.source; $("bImages").textContent = r.images.toLocaleString(); $("bSize").textContent = size(r.bytes);
+  $("burnBanners").innerHTML = r.left_out.length
+    ? banner("warn", `${r.left_out.length} file${r.left_out.length === 1 ? "" : "s"} will NOT be on the disc`,
+        r.left_out.slice(0, 8).map(x => `${esc(x.file)}${x.modality ? " [" + esc(x.modality) + "]" : ""}: ${esc(x.reason)}`).join("<br>"))
+    : "";
+  go(3); checkDrive();
+};
+let driveSeen = "", driveBusy = false;
+async function checkDrive(quiet) {              // quiet = the automatic check every few seconds: only redraw when something changed
+  if (driveBusy) return; driveBusy = true;
+  try { await checkDriveNow(quiet === true); } finally { driveBusy = false; }
+}
+let driveSpent = false;                         // set when a burn fails, so its message stays until a new blank disc is in
+async function checkDriveNow(quiet) {
+  if (!quiet) { $("burn").disabled = true; S.drive = null;
+    $("dName").textContent = "-"; $("dState").innerHTML = '<span class="dot"></span>Checking'; $("burnNote").textContent = ""; }
+  const r = await call("drives");
+  if (quiet) { const now = JSON.stringify(r); if (now === driveSeen) return; driveSeen = now; }
+  else driveSeen = JSON.stringify(r);
+  $("burn").disabled = true; S.drive = null; $("dName").textContent = "-"; $("burnNote").textContent = "";
+  $("secNote").style.display = r.ok && r.security_note ? "" : "none"; $("secText").textContent = r.security_note || "";
+  if (!r.ok) { $("dState").innerHTML = '<span class="dot bad"></span>Not available'; $("burnNote").textContent = r.error; return; }
+  if (!r.drives.length) { $("dState").innerHTML = '<span class="dot bad"></span>No disc burner found'; $("burnNote").textContent = "Connect a burner. This is checked every few seconds."; return; }
+  const d = r.drives[0], st = d.status || {};
+  $("dName").textContent = `${d.name} ${(d.letters || []).join(" ")}`.trim();
+  if (st.blocked || d.error) { $("dState").innerHTML = '<span class="dot bad"></span>Windows will not let this program use the burner'; $("burnNote").textContent = d.error || st.reason; return; }
+  if (!st.ready) { $("dState").innerHTML = '<span class="dot warn"></span>No blank disc in the drive'; $("burnNote").textContent = "Insert a blank disc. It is picked up by itself within a few seconds."; return; }
+  if (!st.blank) { $("dState").innerHTML = '<span class="dot warn"></span>The disc is not blank'; $("burnNote").textContent = "Insert a blank disc. It is picked up by itself within a few seconds."; return; }
+  if (st.free_bytes < S.built.bytes) { $("dState").innerHTML = '<span class="dot bad"></span>Disc too small'; $("burnNote").textContent = `Needs ${size(S.built.bytes)}; this disc holds ${size(st.free_bytes)}. Use a DVD.`; return; }
+  $("dState").innerHTML = `<span class="dot ok"></span>Blank disc ready (${size(st.free_bytes)})`;
+  const failMsg = $("burnFailMsg"); if (failMsg && driveSpent) failMsg.remove();     // the spent disc has gone and a new blank one is in
+  driveSpent = false;
+  S.drive = d; $("burn").disabled = false;
+}
+$("refresh").onclick = () => checkDrive();
+setInterval(() => {                             // a disc put in, taken out or a burner plugged in is noticed without pressing anything
+  if (isDemo("drives") || !$("v3").classList.contains("on") || !$("p-burn").classList.contains("on")) return;
+  if ($("burnProg").classList.contains("on") || $("sure").classList.contains("on") || $("busy").classList.contains("on")) return;
+  checkDrive(true); }, 3000);
+$("secOpen").onclick = () => call("open_security");
+$("secDone").onclick = async () => { await call("security_allowed"); checkDrive(); };
+$("secHelp").onclick = async () => { const p = await call("program_path"), box = $("secSteps");
+  box.style.display = box.style.display === "none" ? "" : "none";
+  box.innerHTML = `1. Open Windows Security.<br>2. Virus &amp; threat protection, then Ransomware protection.<br>3. Allow an app through Controlled folder access.<br>4. Add an allowed app, Browse all apps, and choose:<br><span class="sel" style="word-break:break-all">${esc(p.ok ? p.path : "{{product}}.exe")}</span><br>5. Come back here and choose "I have allowed it - hide this".<br>Other antivirus products have a similar "allowed programs" list. On a work computer, ask IT.`; };
+const sure = text => new Promise(res => { $("sureText").innerHTML = text; $("sure").classList.add("on");
+  $("sureYes").onclick = () => { $("sure").classList.remove("on"); res(true); }; $("sureNo").onclick = () => { $("sure").classList.remove("on"); res(false); }; });
+$("back2").onclick = () => go(2);
+const burnWho = () => S.summary.studies[0].patient_name || "-";
+const burnWhat = () => `${S.summary.studies.map(s => s.description || "Study").join(", ")} - ${S.built.images.toLocaleString()} images, ${S.summary.media}`;
+$("burn").onclick = async () => {
+  if (!isDemo("burn") && !(await sure(`This writes <b>${esc(burnWho())}</b> - ${esc(burnWhat())} - to the disc in <b>${esc(S.drive.name)}</b>.<br><br>Nothing has been written to the disc so far. Once the burn starts it cannot be undone, and the disc cannot be written to again afterwards.`))) return;
+  $("burn").disabled = $("back2").disabled = $("saveIso").disabled = true; $("refresh").style.visibility = "hidden";
+  $("burnProg").classList.add("on"); $("burnNote").textContent = "";
+  const ring = $("burnRing"), simulated = isDemo("burn"); let pct = 0, timer = null;
+  ring.style.strokeDashoffset = simulated ? 326.7 : 326.7*0.72; $("burnPct").textContent = simulated ? "0%" : "";
+  if (simulated) timer = setInterval(() => { pct = Math.min(99, pct + 1); ring.style.strokeDashoffset = 326.7*(1 - pct/100); $("burnPct").textContent = pct + "%"; }, DEMO_BURN_MS/100);
+  // Estimated time: the size of the disc image at the drive's stated write speed, plus starting and closing the disc.
+  // Drives average well under their stated speed; fitted to the first real burns (145 MB on a 24x CD drive: 2:02).
+  const rate = ((S.drive.status || {}).write_bytes_per_sec || 0) || 1200000, est = Math.round(S.built.bytes/rate*1.6 + 60);
+  const mmss = s => `${Math.floor(s/60)}:${String(s % 60).padStart(2, "0")}`;
+  // The drive's own reports, when they come, replace the estimate: what it is doing and how much is written.
+  let real = null, asking = false, wStart = 0;      // wStart: when writing began, so getting ready does not skew the rate
+  const ask = async () => { if (asking) return; asking = true; try { const p = await call("burn_progress"); real = p && p.ok && p.step ? p : null; } finally { asking = false; } };
+  const t0 = Date.now(), clock = simulated ? null : setInterval(() => { const s = Math.round((Date.now() - t0)/1000), left = est - s; ask();
+    if (real && real.step === "writing" && real.total) {
+      if (!wStart) wStart = s;
+      // time left = the rest of the writing at the rate seen so far, plus closing the disc (35 s on the first real burns)
+      const f = real.done / real.total, w = s - wStart, sLeft = f > 0.03 && w > 0 ? Math.round(w / f * (1 - f)) + 35 : 0;
+      ring.style.strokeDashoffset = 326.7*(1 - Math.min(0.97, 0.05 + f*0.9));
+      $("burnPct").textContent = `Writing - ${Math.floor(f*100)}%`;
+      $("burnEta").textContent = `${mmss(s)} so far` + (sLeft ? ` - about ${mmss(sLeft)} left` : ""); return; }
+    if (real && real.step === "ready") { ring.style.strokeDashoffset = 326.7*0.97; $("burnPct").textContent = "Getting the drive ready"; $("burnEta").textContent = `${mmss(s)} so far`; return; }
+    if (real && (real.step === "closing" || real.step === "checking" || real.step === "done")) { ring.style.strokeDashoffset = 326.7*0.03; $("burnPct").textContent = "Closing the disc"; $("burnEta").textContent = `${mmss(s)} so far - nearly done`; return; }
+    ring.style.strokeDashoffset = 326.7*(1 - Math.min(0.97, s/est));
+    $("burnPct").textContent = left > 0 ? `About ${mmss(left)} left` : "Finishing the disc";
+    $("burnEta").textContent = `${mmss(s)} so far - estimated ${mmss(est)} in all`; }, 500);
+  if (!simulated) { ring.style.strokeDashoffset = 326.7; $("burnPct").textContent = `About ${mmss(est)} left`; $("burnEta").textContent = ""; }
+  $("burnCancel").style.display = simulated ? "none" : ""; $("burnCancel").disabled = false; $("burnCancel").textContent = "Cancel the burn";
+  const r = await call("burn", S.drive.index);
+  clearInterval(timer); clearInterval(clock); $("burnCancel").style.display = "none";
+  $("burnProg").classList.remove("on"); $("back2").disabled = $("saveIso").disabled = false; $("refresh").style.visibility = "";
+  if (!r.ok) { $("burnBanners").innerHTML = `<div id="burnFailMsg">${banner(r.stopped === "cancelled" ? "warn" : "bad", r.stopped === "cancelled" ? "Burn cancelled" : "The burn did not finish", esc(r.error))}</div>`; $("burnNote").textContent = ""; addLog("Burn", burnWho(), burnWhat(), r.stopped === "cancelled" ? "Cancelled" : "Burn failed"); driveSpent = true; checkDrive(); return; }
+  addLog("Burn", burnWho(), `${burnWhat()} - written in ${mmss(Math.round((Date.now() - t0)/1000))} (estimate was ${mmss(est)})`, "Written");
+  S.letter = r.letter || (S.drive.letters || [])[0] || ""; go(4); verify(S.letter);
+};
+function doneState(kind, title, text, problems, action) {
+  $("verProg").classList.remove("on");
+  $("doneIcon").style.background = kind === "ok" ? "" : "var(--bad-soft)"; $("doneIcon").style.color = kind === "ok" ? "" : "var(--bad)";
+  $("doneTitle").textContent = title; $("doneText").textContent = text;
+  $("doneProblems").innerHTML = (problems || []).slice(0, 12).map(p => `<li>${esc(p)}</li>`).join("");
+  addLog(action || "Burn", burnWho(), burnWhat(), kind === "ok" ? "Verified" : title);
+  $("ejectBtn").disabled = $("viewDisc").disabled = false;
+}
+$("ejectBtn").onclick = async () => {
+  $("ejectBtn").disabled = true; $("ejectText").textContent = "Ejecting";
+  const r = await call("eject", S.drive ? S.drive.index : 0);
+  if (r.ok) { $("ejectText").textContent = "Disc ejected"; $("doneText").textContent += " The tray is open - take the disc out."; }
+  else { $("ejectText").textContent = "Eject disc"; $("ejectBtn").disabled = false; $("doneProblems").innerHTML = `<li>Could not eject: ${esc(r.error)}. Use the button on the drive.</li>`; }
+};
+$("saveIso").onclick = async () => {
+  $("burnBanners").innerHTML = ""; $("saveIso").disabled = true;
+  busy("Saving the disc image", "Choose where to save it. It is then written and checked.");
+  const r = await call("save_iso");
+  busy(""); $("saveIso").disabled = false;
+  if (!r.ok) { $("burnBanners").innerHTML = banner("bad", "The disc image could not be saved", esc(r.error)); addLog("Disc image", burnWho(), burnWhat(), "Save failed"); return; }
+  if (!r.path) return;                                   // chooser closed without picking a place
+  go(4); $("doneProblems").innerHTML = ""; $("doneIcon").style.background = $("doneIcon").style.color = "";
+  if (r.problems.length) doneState("bad", "The disc image failed its check", "Do not use this file. Save it again.", r.problems, "Disc image");
+  else doneState("ok", "Disc image saved", `${r.images.toLocaleString()} images written and checked (${size(r.bytes)}). Saved as ${r.path}`, [], "Disc image");
+  $("ejectBtn").style.display = "none"; $("recheck").style.display = "none";   // nothing to eject or re-check
+};
+$("viewDisc").onclick = () => openViewer(S.summary.studies, "grid");
+$("recheck").onclick = () => verify(S.letter || (S.drive && (S.drive.letters || [])[0]) || "");
+async function verify(letter) {
+  $("verProg").classList.add("on"); $("doneProblems").innerHTML = "";
+  $("ejectBtn").style.display = ""; $("ejectBtn").disabled = $("viewDisc").disabled = true; $("ejectText").textContent = "Eject disc";
+  $("doneIcon").style.background = $("doneIcon").style.color = "";
+  $("doneTitle").textContent = "Checking the disc"; $("doneText").textContent = "Reading the disc back and comparing every file. If the drive opens, push the tray back in - the check then carries on by itself.";
+  $("recheck").style.display = "none"; $("backBurn").disabled = $("again").disabled = true;
+  if (!letter) { $("backBurn").disabled = $("again").disabled = false; $("recheck").style.display = ""; return doneState("bad", "The disc was written, but has not been checked yet", "The drive letter could not be found. Put the disc back in and choose Check the disc again."); }
+  const r = await call("verify", letter, S.drive ? S.drive.index : 0);
+  $("backBurn").disabled = $("again").disabled = false;
+  if (!r.ok) { $("recheck").style.display = ""; return doneState("bad", "The disc was written, but has not been checked yet", r.error); }
+  if (r.problems.length) return doneState("bad", "The disc failed its check", "Do not hand this disc out. Burn a new one.", r.problems);
+  doneState("ok", "Disc ready", `${r.images.toLocaleString()} images written and checked. The disc can be handed over.`);
+}
+$("burnCancel").onclick = async () => { $("burnCancel").disabled = true; $("burnCancel").textContent = "Stopping"; await call("burn_cancel"); };
+$("backBurn").onclick = () => { $("burnBanners").innerHTML = ""; go(3); checkDrive(); };      // the prepared disc is still in hand
+$("again").onclick = async () => { await call("reset"); SIM = false; S.summary = S.built = S.drive = null; go(1); };
+
+/* ================= IMPORT (reading is real in the desktop program; match and send are test data) ================= */
+// One GROUP per different patient among the ticked studies. Each group has its own match, its own typed
+// details and its own tab, so two patients on one disc can never be sent under one set of details.
+const I = {disc:null, picked:new Set(), sent:new Set(), groups:[], tab:0};
+const NOGROUP = {key:"", studies:[], patients:[], match:null, edit:{}, editing:false, error:"", searched:false};
+const G = () => I.groups[I.tab] || NOGROUP;
+["patients", "match", "edit", "editing", "error"].forEach(k => Object.defineProperty(I, k, {get: () => G()[k], set: v => { if (I.groups[I.tab]) I.groups[I.tab][k] = v; }}));   // I.x = the open tab's x
+const show = pn => String(pn || "").replace(/\^+/g, " ").trim();          // DICOM names use ^ between family and given
+const sentAs = (g = G()) => { const m = g.patients[g.match] || {}, e = g.edit;   // matched patient, with any corrections typed on top
+  const raw = e.name || m.name_raw || m.name || "";
+  return {id: e.id || m.id, name: show(raw), name_raw: raw, dob: e.dob || m.dob, acc: s => e["acc:" + s.study_uid] || s.accession}; };
+const impSel = () => I.disc.studies.filter((_, i) => I.picked.has(i));
+const grpKey = s => [s.patient_id, s.patient_name, s.birth_date].join("|");
+const grpReady = g => !!(g.patients[g.match] && g.studies.length && !g.editing && sentAs(g).id);
+function syncGroups() {                      // rebuild the groups from what is ticked, keeping anything already typed for a patient
+  const old = new Map(I.groups.map(g => [g.key, g])), open = (I.groups[I.tab] || {}).key, out = [];
+  impSel().forEach(s => { const k = grpKey(s); let g = out.find(x => x.key === k);
+    if (!g) { g = old.get(k) || {key:k, patients:[], match:null, edit:{}, editing:false, error:"", searched:false}; g.studies = []; out.push(g); }
+    g.studies.push(s); });
+  I.groups = out; I.tab = Math.max(0, out.findIndex(g => g.key === open));
+  if (!searchOn) out.forEach(g => { if (!(g.patients[g.match] || {}).manual) addManual(g); });   // look-up hidden: straight to the details
+}
+function keepInputs() { if (G().editing) [...$("changeGrid").querySelectorAll("input[data-k]")].forEach(x => { const t = x.value.trim(); if (t) G().edit[x.dataset.k] = t; }); }
+function renderDisc() {
+  $("impRows").innerHTML = I.disc.studies.map((x, i) => `<tr class="pick ${I.picked.has(i) ? "sel-row" : ""}" data-i="${i}">
+    ${studyRow(x, `<td class="chk"><input type="checkbox" ${I.picked.has(i) ? "checked" : ""}></td>`)}
+    <td class="num">${x.images.toLocaleString()}</td><td class="num">${I.sent.has(x.study_uid) ? '<span class="tag ok" style="margin-right:8px">Sent</span>' : ""}${size(x.bytes)}</td>${viewCell(i)}</tr>`).join("");
+  bindView("impRows", I.disc.studies);
+  [...$("impRows").querySelectorAll("tr.pick")].forEach(tr => tr.onclick = () => { const i = +tr.dataset.i; I.picked.has(i) ? I.picked.delete(i) : I.picked.add(i); renderDisc(); });
+  const sel = impSel();
+  setAll("impAll", I.picked.size, I.disc.studies.length);
+  $("impPickedText").textContent = sel.length
+    ? `${sel.length} of ${I.disc.studies.length} ${I.disc.studies.length === 1 ? "study" : "studies"} selected to send - ${total(sel, "images").toLocaleString()} images, ${size(total(sel, "bytes"))}`
+    : "Nothing selected. Tick at least one study in the list.";
+  $("impPicked").innerHTML = sel.map(x => `<div class="chip"><b>${esc(x.modality) || "-"}</b>${esc(x.description) || "Study"}<span>${esc(x.study_date)} &middot; ${x.images.toLocaleString()} images</span></div>`).join("");
+  $("mSearch").disabled = !sel.length;
+  syncGroups();
+  if (I.groups.length > 1) $("impPickedText").textContent += ` - ${I.groups.length} different patients: each has its own tab below`;
+  renderMatches();
+}
+const igo = n => step("import", n, "i"+n);
+$("impAll").onchange = e => { I.picked = new Set(e.target.checked ? I.disc.studies.map((_, i) => i) : []); renderDisc(); };
+$("readDisc").onclick = async () => {
+  $("impError").innerHTML = ""; SIM = false; demoDisc = true;
+  const p = await call("pick_folder");
+  if (!p.ok || !p.path) { demoDisc = false; if (!p.ok) $("impError").innerHTML = banner("bad", "Could not open the chooser", esc(p.error)); return; }
+  busy("Reading the disc");
+  const r = await call("inspect", p.path);
+  busy(""); demoDisc = false;
+  if (!r.ok) { $("impError").innerHTML = banner("bad", "No images could be read from that disc", esc(r.error)); return; }
+  I.disc = r.summary; I.groups = []; I.tab = 0; I.sent = new Set();
+  const a = I.disc.studies[0];
+  $("impBanners").innerHTML = I.disc.patients > 1 ? banner("warn", `This disc holds ${I.disc.patients} different patients`, "Each patient gets a tab of their own under the study list, with their own details. Check each one before sending.") : "";
+  I.picked = new Set(I.disc.studies.map((_, i) => i));          // everything ticked to start with
+  $("mName").value = a.patient_name; $("mDob").value = a.birth_date;
+  $("matchCard").style.display = $("changeCard").style.display = "none"; $("impSend").disabled = true; I.patients = [];
+  renderDisc(); igo(2);
+};
+$("mSearch").onclick = async () => {
+  busy("Searching {{remote}}");
+  const r = await call("find_patients", $("mName").value, $("mDob").value);
+  busy("");
+  I.match = null; I.edit = {}; I.editing = false; I.patients = r.ok ? r.patients : []; I.error = r.ok ? "" : r.error;
+  G().searched = true; renderMatches();
+};
+function addManual(g = G()) {                // the details are typed by hand; nothing is guessed, and no ID means no sending
+  const d = g.studies[0]; if (!d) return false;
+  g.patients = g.patients.filter(p => !p.manual).concat([{manual:true, name:d.patient_name, name_raw:String(d.patient_name || "").trim().replace(/\s+/g, "^"), id:"", dob:d.birth_date,
+    match:"Entered by hand - not checked against {{remote}}", tone:"warn", studies:0}]);
+  g.match = g.patients.length - 1; g.edit = {}; g.editing = true; return true;
+}
+function renderMatches() {
+  const many = I.groups.length > 1;
+  $("patTabs").style.display = many ? "" : "none";
+  $("patTabs").innerHTML = many ? I.groups.map((g, i) => { const d = g.studies[0], ok = grpReady(g);
+      return `<button class="ptab ${i === I.tab ? "on" : ""}" data-t="${i}" title="${esc(d.patient_name) || "No name"} - ID on the disc ${esc(d.patient_id) || "-"}"><span class="dot ${ok ? "ok" : "warn"}"></span><span><b>${esc(d.patient_name) || "No name"}</b><small>ID on the disc ${esc(d.patient_id) || "-"} &middot; ${g.studies.length} ${g.studies.length === 1 ? "study" : "studies"} &middot; ${ok ? "sent as " + esc(sentAs(g).id) : "details needed"}</small></span></button>`; }).join("") : "";
+  [...$("patTabs").querySelectorAll("[data-t]")].forEach(b => b.onclick = () => { keepInputs(); I.tab = +b.dataset.t;
+    const d = G().studies[0]; if (d) { $("mName").value = d.patient_name; $("mDob").value = d.birth_date; } renderMatches(); });
+  $("matchCard").style.display = searchOn && G().searched ? "" : "none";
+  if (!I.patients.length) $("matchRows").innerHTML = `<tr><td colspan="4" class="empty">${I.error ? esc(I.error) : "No patient found with that name. Check the spelling and search again."}</td></tr>`;
+  else $("matchRows").innerHTML = I.patients.map((p, i) => `<tr class="pick ${I.match === i ? "sel-row" : ""}" data-i="${i}">
+    <td class="chk"><input type="radio" name="m" ${I.match === i ? "checked" : ""}></td>
+    <td><b>${esc(p.name)}</b><div class="sub">ID ${esc(p.id) || "- to be entered"}</div></td><td>${esc(p.dob)}</td><td><span class="tag ${p.tone}">${esc(p.match)}</span></td></tr>`).join("");
+  if (!I.patients.some(p => p.manual)) $("matchRows").innerHTML += `<tr><td colspan="4"><button class="btn" id="mManual">Patient not listed - enter the details by hand</button></td></tr>`;
+  [...$("matchRows").querySelectorAll("tr.pick")].forEach(tr => tr.onclick = () => { I.match = +tr.dataset.i; I.edit = {}; I.editing = !!I.patients[I.match].manual; renderMatches(); });
+  if ($("mManual")) $("mManual").onclick = () => { if (addManual()) renderMatches(); };
+  const m = I.patients[I.match], sel = G().studies, a = sel[0];
+  const waiting = I.groups.filter(g => !grpReady(g));                // every patient must be ready before anything is sent
+  $("changeCard").style.display = (m && a) ? "" : "none"; $("impSend").disabled = !I.groups.length || waiting.length > 0;
+  const need = !waiting.length ? ""                                  // said right beside the Send button, where it can be seen
+    : many ? `Still to do: ${waiting.map(g => g.studies[0].patient_name || "no name").join(", ")} - open the tab, enter the patient ID and choose Apply.`
+    : !(m && a) || I.editing ? ""
+    : "One thing left: enter the patient ID (MRN) with Edit details. The ID on the disc is not carried over, because another site's ID is usually wrong here.";
+  $("impNeed").textContent = need; $("impNeed").style.display = need ? "" : "none";
+  $("impSend").title = need;
+  if (!m || !a) return;
+  const v = sentAs();
+  $("tagEdit").textContent = I.editing ? "Apply" : "Edit details";
+  const line = (label, oldV, newV, key) => (I.editing && key)
+    ? `<div class="muted">${label}</div><div>${esc(oldV) || "-"}</div><div><button class="btn cp" data-cp="${esc(key)}" data-v="${esc(key === "name" ? String(oldV || "").trim().replace(/\s+/g, "^") : oldV)}" ${oldV ? "" : "disabled"} title="Use the value from the disc">Copy <span aria-hidden="true">&rarr;</span></button></div><div><input data-k="${esc(key)}" value="${esc(newV)}" ${key === "id" && !newV ? 'placeholder="Type the {{remote}} patient ID (MRN)"' : ""}></div>`
+    : (key === "id" && !newV)
+    ? `<div class="muted">${label}</div><div>${esc(oldV) || "-"}</div><div class="muted">&rarr;</div><div style="color:var(--warn);font-weight:600">Not entered yet - choose Edit details</div>`
+    : oldV === newV
+    ? `<div class="muted">${label}</div><div>${esc(oldV) || "-"}</div><div></div><div class="muted">No change</div>`
+    : `<div class="muted">${label}</div><div class="old">${esc(oldV) || "-"}</div><div class="muted">&rarr;</div><div class="new">${esc(newV)}</div>`;
+  $("changeGrid").innerHTML = `<div></div><div class="h">On the disc</div><div></div><div class="h">Sent as</div>`
+    + line("Patient ID (MRN)", a.patient_id, v.id, "id") + line(I.editing ? `Patient name<div class="sub">Family^Given</div>` : "Patient name", a.patient_name, I.editing ? v.name_raw : v.name, "name") + line("Date of birth", a.birth_date, v.dob, "dob")
+    + sel.map(s => line(`Accession<div class="sub">${esc(s.description)}</div>`, s.accession, v.acc(s), "acc:" + s.study_uid)).join("")
+    + `<div class="muted">Studies</div><div>${sel.length} (${total(sel, "images").toLocaleString()} images)</div><div></div><div class="muted">No change</div>`;
+}
+$("changeGrid").addEventListener("click", e => {           // "Copy" puts the disc's own value into the box beside it; nothing is sent until Apply and Send
+  const b = e.target.closest("[data-cp]"); if (!b) return;
+  const box = [...$("changeGrid").querySelectorAll("input[data-k]")].find(x => x.dataset.k === b.dataset.cp);
+  if (box) { box.value = b.dataset.v; box.focus(); } });
+$("tagEdit").onclick = () => {
+  if (I.editing) [...$("changeGrid").querySelectorAll("input[data-k]")].forEach(x => { const t = x.value.trim(); if (t) I.edit[x.dataset.k] = t; });
+  I.editing = !I.editing;
+  if (!I.editing && grpReady(G())) { const next = I.groups.findIndex(g => !grpReady(g)); if (next >= 0) I.tab = next; }   // done with this patient: on to the next one waiting
+  renderMatches();
+};
+$("impBack").onclick = () => igo(1);
+$("impSend").onclick = async () => {
+  const groups = I.groups.slice(), all = groups.flatMap(g => g.studies), n = total(all, "images");
+  $("impBanners").innerHTML = ""; $("sendFail").innerHTML = ""; $("impSend").disabled = true;
+  igo(3);
+  const bounds = []; let acc = 0; all.forEach(s => { acc += s.images; bounds.push(acc); });
+  const draw = done => { $("sendRows").innerHTML = all.map((s, i) => { const start = i ? bounds[i-1] : 0;
+      const state = done >= bounds[i] ? '<span class="tag ok">Sent</span>' : done > start ? '<span class="tag">Sending</span>' : '<span class="tag grey">Waiting</span>';
+      return `<tr><td>${esc(s.description)}<div class="sub">${esc(s.patient_name)} &middot; ${esc(s.study_date)}</div></td><td class="num">${Math.max(0, Math.min(s.images, done-start)).toLocaleString()} of ${s.images.toLocaleString()}</td><td>${state}</td></tr>`; }).join(""); };
+  const q = x => x ? `"${x}"` : "none", sentFor = [], bad = [];
+  let route = "";                                           // how it travelled: the names are in the connection, not in the images
+  let base = 0, sentImages = 0;
+  for (let gi = 0; gi < groups.length; gi++) {              // one patient at a time, each with their own details and their own log entry
+    const g = groups[gi], v = sentAs(g), st = g.studies, gn = total(st, "images");
+    $("sendTitle").textContent = groups.length > 1 ? `Sending to {{remote}} - patient ${gi + 1} of ${groups.length}: ${v.name} (${v.id})` : `Sending to {{remote}} as ${v.name} (${v.id})`;
+    PROG = d => { const t = base + d; $("sendBar").style.width = (100*t/n)+"%"; $("sendCount").textContent = `${t.toLocaleString()} of ${n.toLocaleString()} images`; draw(t); };
+    PROG(0);
+    const r = await call("send", {studies: st.map(s => s.study_uid), patient_id: v.id, patient_name: v.name_raw, birth_date: v.dob,
+                                  accessions: Object.fromEntries(st.map(s => [s.study_uid, v.acc(s)])), images: gn});
+    PROG = null;
+    const what = st.map(s => s.description).join(", ") + ((g.patients[g.match] || {}).manual ? "; patient details entered by hand" : "");
+    const ch = new Set();                                     // every detail that goes out different from the disc, as "from -> to"
+    st.forEach(s => {
+      if ((s.patient_id || "") !== (v.id || "")) ch.add(`patient ID ${q(s.patient_id)} to ${q(v.id)}`);
+      if ((s.patient_name || "") !== (v.name || "")) ch.add(`name ${q(s.patient_name)} to ${q(v.name)}`);
+      if ((s.birth_date || "") !== (v.dob || "")) ch.add(`date of birth ${q(s.birth_date)} to ${q(v.dob)}`);
+      if ((s.accession || "") !== (v.acc(s) || "")) ch.add(`accession of ${s.description || "study"} ${q(s.accession)} to ${q(v.acc(s))}`); });
+    const changes = ch.size ? `Changed from the disc: ${[...ch].join("; ")}` : "Nothing changed from the disc";
+    if (!r.ok) {
+      addLog("Import", v.name, `${what} - not sent: ${String(r.error).replace(/\.+$/, "")}. ${changes}`, "Send failed");
+      I.disc.studies.forEach((s, i) => { if (I.sent.has(s.study_uid)) I.picked.delete(i); });      // what already went is unticked, so it is not sent twice
+      igo(2); renderDisc(); I.tab = Math.max(0, I.groups.findIndex(x => x.key === g.key)); renderMatches();   // back to the details, on the patient that failed
+      $("sendFail").innerHTML = banner("bad", sentFor.length ? `Sending stopped at ${v.name}` : "Nothing was sent",
+        esc(r.error) + (sentFor.length ? `<br>Already sent: ${esc(sentFor.join(", "))}.` : "") + "<br>The details you entered are still here. Put the problem right, then choose Send to {{remote}} again.");
+      $("sendFail").scrollIntoView({block: "nearest"}); return;
+    }
+    const gbad = r.failed || []; bad.push(...gbad); sentImages += r.sent;
+    if (r.route) route = `Sent as workstation ${r.route.workstation} to ${r.route.gateway} at ${r.route.address}`;
+    addLog("Import", v.name, `${what} - ${r.sent.toLocaleString()} of ${gn.toLocaleString()} images sent as ID ${v.id}. ${changes}${route ? ". " + route : ""}`, gbad.length ? "Sent with failures" : "Sent");
+    if (!gbad.length) st.forEach(s => I.sent.add(s.study_uid));     // the disc stays in hand, so more can be sent from it
+    sentFor.push(`${v.name} (${v.id})`); base += gn;
+  }
+  $("impDoneText").textContent = bad.length
+    ? `${sentImages.toLocaleString()} of ${n.toLocaleString()} images sent for ${sentFor.join(", ")}. ${bad.length.toLocaleString()} could not be sent - see below.`
+    : `${all.length} ${all.length === 1 ? "study" : "studies"} and ${sentImages.toLocaleString()} image${sentImages === 1 ? "" : "s"} sent for ${sentFor.join(", ")}.`;
+  $("impRoute").textContent = route ? route + "." : "";
+  $("impProblems").innerHTML = bad.slice(0, 12).map(f => `<li>${esc(f.file)} - ${esc(f.reason)}</li>`).join("") + (bad.length > 12 ? `<li>and ${bad.length - 12} more</li>` : "");
+  const left = I.disc.studies.filter(s => !I.sent.has(s.study_uid)).length;
+  $("impMoreText").textContent = left ? `${left} other ${left === 1 ? "study" : "studies"} from this disc ${left === 1 ? "has" : "have"} not been sent. Do you want to send more from it?` : "Everything on this disc has now been sent.";
+  $("impMore").classList.toggle("primary", !!left); $("impAgain").classList.toggle("primary", !left);
+  igo(4);
+};
+$("impAgain").onclick = async () => { await call("reset"); igo(1); };
+$("impMore").onclick = () => {                             // same disc, back to choosing: nothing ticked, sent studies marked
+  I.picked = new Set(); I.groups = []; I.tab = 0;
+  $("matchCard").style.display = $("changeCard").style.display = "none"; $("sendFail").innerHTML = ""; $("impSend").disabled = true;
+  renderDisc(); igo(2); };
+
+/* ================= LOG and SETTINGS ================= */
+async function renderLog() {
+  const tone = r => /fail/i.test(r) ? "warn" : "ok";
+  const got = await call("log_list"), rows = got.ok ? got.rows : LOG;
+  $("logRows").innerHTML = rows.length ? rows.map(l => `<tr><td>${esc(l.t)}</td><td><span class="tag grey">${esc(l.action)}</span></td><td><b>${esc(l.patient)}</b></td><td>${esc(l.detail)}</td><td><span class="tag ${tone(l.result)}">${esc(l.result)}</span></td></tr>`).join("")
+    : `<tr><td colspan="5" class="empty">Nothing yet. Every disc burned and every import will be listed here.</td></tr>`;
+}
+const FORM = {gateway_host:"sHost", gateway_port:"sPort", gateway_ae:"sGwAe", local_ae:"sLocalAe", local_port:"sLocalPort"};
+const readForm = () => Object.fromEntries(Object.entries(FORM).map(([k, id]) => [k, $(id).value.trim()]));
+const state = (id, kind, text) => { $(id).innerHTML = text ? `<span class="dot ${kind}"></span>${esc(text)}` : ""; };
+$("testConn").onclick = async () => {
+  state("connState", "", "Testing");
+  const r = await call("test_connection", readForm());
+  state("connState", r.ok ? "ok" : "bad", r.ok ? r.message + (settingsDirty() ? " - working, but NOT SAVED yet. Choose Save settings." : "") : r.error);
+};
+let savedForm = null;                                     // what is saved on this computer, to tell when the boxes differ from it
+const formKey = f => JSON.stringify(Object.keys(FORM).map(k => String(f[k] ?? "").trim()));
+const settingsDirty = () => savedForm !== null && formKey(readForm()) !== savedForm.key;
+function markSaved(settings) { savedForm = {key: formKey(settings), values: {...settings}}; refreshSaveBar(); }
+function restoreSettings() { if (!savedForm) return; Object.entries(FORM).forEach(([k, id]) => { $(id).value = savedForm.values[k] ?? ""; }); state("saveState", "", ""); refreshSaveBar(); }
+let dirtyTold = false;                                    // the engine is told, so closing the whole program can ask first
+function refreshSaveBar() { const d = settingsDirty(); $("saveBar").classList.toggle("dirty", d);
+  if (d !== dirtyTold) { dirtyTold = d; call("settings_dirty", d); }
+  $("saveHint").textContent = d ? "You have changes that are not saved yet." : "All connection settings are saved."; }
+Object.values(FORM).forEach(id => $(id).addEventListener("input", () => { state("saveState", "", ""); refreshSaveBar(); }));
+async function saveSettingsNow() {
+  state("saveState", "", "Saving");
+  const r = await call("settings_save", readForm());
+  state("saveState", r.ok ? "ok" : "bad", r.ok ? "Saved" : r.error);
+  if (r.ok) markSaved(r.settings || readForm());
+  return r.ok;
+}
+$("saveSettings").onclick = saveSettingsNow;
+$("diagExport").onclick = async () => {
+  $("diagMsg").textContent = ""; $("diagMsg").style.color = "";
+  busy("Making the file for Support", "The last 24 hours of records, locked so only {{support}} can open it");
+  const r = await call("support_export"); busy("");
+  if (!r.ok && r.cancelled) return;
+  if (!r.ok) { $("diagMsg").style.color = "var(--bad)"; $("diagMsg").textContent = r.error; return; }
+  $("diagMsg").innerHTML = `<span class="dot ok"></span>Saved: ${esc(r.name)} (${r.bytes >= 1e6 ? (r.bytes / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(r.bytes / 1e3)) + " KB"}). Send this file to {{support}} as it is.`;
+};
+window.addEventListener("error", e => call("diag_js", String(e.message || e), `${e.filename || ""}:${e.lineno || ""}`));
+window.addEventListener("unhandledrejection", e => call("diag_js", "unhandled: " + String(e.reason && e.reason.message || e.reason), ""));
+window.askClose = async () => {                           // the program is being closed with unsaved connection settings
+  if ($("leave").classList.contains("on")) return;
+  call("close_asked");
+  const b = {leaveStay: "Stay in the program", leaveDrop: "Close without saving", leaveSave: "Save and close"}, was = {};
+  Object.entries(b).forEach(([id, t]) => { was[id] = $(id).textContent; $(id).textContent = t; });
+  const what = await new Promise(res => { $("leave").classList.add("on");
+    const pick = v => () => { $("leave").classList.remove("on"); res(v); };
+    $("leaveStay").onclick = pick("stay"); $("leaveDrop").onclick = pick("drop"); $("leaveSave").onclick = pick("save"); });
+  Object.entries(was).forEach(([id, t]) => { $(id).textContent = t; });
+  if (what === "stay") return;
+  if (what === "save" && !(await saveSettingsNow())) { pageNow("settings"); return; }   // could not be saved: stay and show why
+  call("close_now");
+};
+
+/* direct retrieval stays hidden until it is switched on with a support code (checked by the engine) */
+let searchOn = false, searchSite = "";
+function renderAdv(msg) {
+  $("searchCard").style.display = searchOn ? "" : "none";
+  $("findFields").style.display = searchOn ? "" : "none";
+  $("findTitle").textContent = searchOn ? "Find this patient in {{remote}}" : "Patient details for {{remote}}";
+  $("srcChoices").classList.toggle("one", !searchOn);
+  $("advState").innerHTML = searchOn ? '<span class="dot ok"></span>Direct retrieval is on for this computer' + (searchSite ? ` (code issued for ${esc(searchSite)})` : "") : '<span class="dot"></span>Direct retrieval is off';
+  $("advCodeWrap").style.display = searchOn ? "none" : "";
+  $("advBtn").textContent = searchOn ? "Turn off" : "Turn on";
+  $("advMsg").textContent = msg || "";
+}
+$("advBtn").onclick = async () => {
+  const r = await call("set_direct_retrieval", !searchOn, $("advCode").value);
+  if (!r.ok) return renderAdv(r.error);
+  searchOn = r.on; searchSite = r.site || ""; $("advCode").value = "";
+  if (!searchOn && $("v1s").classList.contains("on")) go(1);
+  renderAdv();
+};
+$("advCode").onkeydown = e => { if (e.key === "Enter") $("advBtn").click(); };
+call("version").then(() => { if (!isDemo("set_burner")) call("drives").then(d => { call("settings_get").then(r => { if (!r.ok || !d.ok) return;
+  const names = [...new Set(d.drives.map(x => x.name))], chosen = r.settings.burner || "";
+  if (chosen && !names.includes(chosen)) names.push(chosen);
+  $("sBurner").innerHTML = `<option value="">First burner that is ready</option>` + names.map(n => `<option value="${esc(n)}" ${n === chosen ? "selected" : ""}>${esc(n)}${d.drives.some(x => x.name === n) ? "" : " (not connected)"}</option>`).join("");
+  $("sBurner").onchange = e => call("set_burner", e.target.value); }); }); });
+call("settings_get").then(r => { if (!r.ok || !$("sViewer") || r.viewer_available === undefined) return;
+  $("sViewer").disabled = !r.viewer_available; $("sViewer").checked = !!(r.viewer_available && r.settings.viewer_on_disc);
+  $("sViewerState").textContent = r.viewer_available ? `Viewer pack installed - ${size(r.viewer_bytes)} per disc` : "Viewer pack not installed on this computer";
+  $("sViewer").onchange = async e => { const x = await call("set_viewer_on_disc", e.target.checked); if (!x.ok) e.target.checked = !e.target.checked; }; });
+call("settings_get").then(r => { if (!r.ok) return;
+  Object.entries(FORM).forEach(([k, id]) => { $(id).value = r.settings[k] ?? ""; });
+  markSaved(r.settings);
+  searchOn = !!r.settings.direct_retrieval; searchSite = r.settings.direct_retrieval_site || ""; renderAdv(); });
+renderAdv();
+
+call("version").then(v => { $("ver").textContent = v.ok ? v.version : "-"; });
+$("homeBurn").onclick = () => page("burn");
+$("homeImport").onclick = () => page("import");
+
+/* ================= theme ================= */
+function setTheme(t) { document.documentElement.dataset.theme = t; $("themeBtn").textContent = t === "dark" ? "Light" : "Dark"; try { localStorage.setItem("discTheme", t); } catch (e) {} }
+$("themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+let savedTheme = "dark"; try { savedTheme = localStorage.getItem("discTheme") || "dark"; } catch (e) {}
+setTheme(savedTheme);
+
+/* ================= viewer: real pictures from the engine in the program; drawn stand-ins only in the demo file ================= */
+const viewCell = i => `<td class="num"><button class="btn vbtn" data-view="${i}" title="View the images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>View</button></td>`;
+function bindView(tbodyId, studies) {
+  [...$(tbodyId).querySelectorAll("[data-view]")].forEach(b => b.onclick = e => { e.stopPropagation(); openViewer(studies[+b.dataset.view]); });
+}
+const V = {study:null, series:[], s:0, i:0, mode:"image", job:0, layout:"thumbs"};
+const rng = seed => { let x = (seed >>> 0) || 1; return () => (x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296; };
+function makeSeries(st) {
+  const names = {CT:["Axial 5 mm","Axial 1.25 mm","Coronal","Sagittal","Lung window","Scout"], MR:["T1 axial","T2 axial","FLAIR","DWI","T1 sagittal","T2 coronal","SWI","T1 post contrast","Localiser"], US:["Ultrasound"]};
+  const list = names[st.modality] || ["Front view","Side view","Oblique view"], k = Math.max(1, st.series | 0), base = Math.floor(st.images / k);
+  let extra = st.images - base*k;
+  return Array.from({length:k}, (_, j) => ({name: list[j % list.length], count: Math.max(1, base + (extra-- > 0 ? 1 : 0))}));
+}
+function drawSlice(ctx, mod, sIdx, i, count) {
+  const W = 512, t = count > 1 ? i/(count - 1) : 0.5, b = Math.sin(Math.PI*t), g = v => `rgb(${v},${v},${v})`;
+  const ell = (x, y, rx, ry, c, rot) => { ctx.beginPath(); ctx.ellipse(x, y, Math.max(1, rx), Math.max(1, ry), rot || 0, 0, 7); ctx.fillStyle = c; ctx.fill(); };
+  ctx.filter = "none"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, W); ctx.filter = "blur(1.4px)";
+  let amp = 16;
+  if (mod === "US") {
+    amp = 80; ctx.save(); ctx.beginPath(); ctx.moveTo(256, 40); ctx.arc(256, 40, 430, Math.PI*0.28, Math.PI*0.72); ctx.closePath(); ctx.clip();
+    const gr = ctx.createLinearGradient(0, 40, 0, 470); gr.addColorStop(0, g(150)); gr.addColorStop(1, g(55)); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, W);
+    ell(256, 210, 190, 34, g(165), 0.05); ell(200 + 110*t, 300, 58, 40, g(12), 0.3); ell(330 - 60*t, 380, 90, 22, g(140), -0.15); ctx.restore();
+  } else if (["CR","DX","XR","RF","MG"].includes(mod)) {
+    amp = 9; const side = i % 2 === 1;
+    ctx.beginPath(); ctx.moveTo(side ? 150 : 70, 512); ctx.lineTo(side ? 170 : 96, 120); ctx.quadraticCurveTo(256, 40, side ? 350 : 416, 120); ctx.lineTo(side ? 372 : 442, 512); ctx.closePath(); ctx.fillStyle = g(128); ctx.fill();
+    if (side) { ell(262, 290, 82, 150, g(52)); ell(330, 300, 22, 190, g(172)); }
+    else { ell(178, 285, 72, 148, g(48), 0.06); ell(334, 285, 72, 148, g(48), -0.06); ctx.fillStyle = g(168); ctx.fillRect(244, 70, 24, 442); ell(286, 350, 62, 78, g(150), -0.3); }
+    ctx.strokeStyle = g(165); ctx.lineWidth = 5;
+    for (let k = 0; k < 9; k++) { const y = 150 + k*34; ctx.beginPath();
+      if (side) { ctx.moveTo(330, y - 14); ctx.quadraticCurveTo(250, y + 6, 185, y + 40); }
+      else { ctx.moveTo(256, y - 12); ctx.quadraticCurveTo(160, y - 22, 102, y + 26); ctx.moveTo(256, y - 12); ctx.quadraticCurveTo(352, y - 22, 410, y + 26); }
+      ctx.stroke(); }
+  } else if (mod === "MR") {
+    amp = 13; const k = 0.62 + 0.38*b;
+    ell(256, 262, 176*k, 208*k, g(150)); ell(256, 262, 166*k, 198*k, g(26)); ell(256, 262, 158*k, 190*k, g(118));
+    ell(256, 262, 132*k, 162*k, g(142));
+    if (t > 0.25 && t < 0.8) { ell(228, 250, 20*k, 50*k, g(30), 0.25); ell(284, 250, 20*k, 50*k, g(30), -0.25); }
+    ctx.fillStyle = g(70); ctx.fillRect(254, 262 - 186*k, 4, 372*k);
+    if (t < 0.3) { ell(206, 350, 34, 26, g(40)); ell(306, 350, 34, 26, g(40)); }
+  } else {
+    amp = 15; const rx = 196 + 18*b, ry = 132 + 14*b, lung = Math.max(0, 1 - t/0.58), abd = Math.max(0, (t - 0.38)/0.62);
+    ell(256, 268, rx, ry, g(78)); ell(256, 268, rx - 16, ry - 14, g(112));
+    if (lung > 0.05) { ell(176, 250, 70*lung + 8, 84*lung + 8, g(14), 0.1); ell(336, 250, 70*lung + 8, 84*lung + 8, g(14), -0.1); ell(268, 232, 44, 40, g(150)); }
+    if (abd > 0.05) { ell(184, 244, 84*abd + 10, 64*abd + 8, g(140), 0.15); ell(338, 250, 40*abd + 6, 46*abd + 6, g(128)); ell(300, 216, 46*abd, 26*abd, g(60)); }
+    ell(256, 352, 26, 24, g(238)); ell(256, 356, 9, 8, g(96)); ell(240, 304, 13, 13, g(196));
+    for (let k = 0; k < 12; k++) { const a = Math.PI*(0.08 + k*0.076) + (k > 5 ? Math.PI*0.02 : 0); ell(256 + (rx - 24)*Math.cos(a + Math.PI), 268 + (ry - 22)*Math.sin(a + Math.PI), 7, 5, g(228), a); }
+    ctx.strokeStyle = g(60); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(40, 440); ctx.quadraticCurveTo(256, 470, 472, 440); ctx.stroke();
+  }
+  ctx.filter = "none";
+  const img = ctx.getImageData(0, 0, W, W), d = img.data, r = rng(7919*(sIdx + 1) + 31*i + 5);
+  for (let p = 0; p < d.length; p += 4) { if (d[p] < 6) continue; const v = Math.max(0, Math.min(255, d[p] + (r() - 0.5)*amp)); d[p] = d[p + 1] = d[p + 2] = v; }
+  ctx.putImageData(img, 0, 0);
+}
+const vReal = () => !isDemo("view_image");
+const vImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+async function vPaint(canvas, s, i, thumb, stillWanted) {           // real mode: ask the engine for the picture and draw it
+  const r = await call("view_image", s, i, !!thumb);
+  if (!stillWanted()) return null;
+  const ctx = canvas.getContext("2d"); ctx.filter = "none"; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (r.ok && r.src) { const im = await vImg(r.src); if (im && stillWanted()) ctx.drawImage(im, 0, 0, canvas.width, canvas.height); }
+  return r;
+}
+let vBusy = false, vAgain = false;
+async function vRealDraw() {                 // one picture on the way at a time; while it is coming, only the newest position is remembered
+  if (vBusy) { vAgain = true; return; }
+  vBusy = true;
+  try { do { vAgain = false; const c = $("vCanvas"); if (c.width !== 768) c.width = c.height = 768;
+      const r = await vPaint(c, V.s, V.i, false, () => V.mode !== "grid" && $("viewer").classList.contains("on"));
+      if (r && !vAgain) { const t = r.ok ? (r.src ? "" : r.text || "") : (r.error || "This image could not be shown.");
+        $("vText").textContent = t; $("vText").classList.toggle("on", !!t); }
+    } while (vAgain); }
+  finally { vBusy = false; }
+}
+function vDraw() {
+  const se = V.series[V.s], st = se.st;
+  if (vReal()) vRealDraw();
+  else drawSlice($("vCanvas").getContext("2d", {willReadFrequently:true}), st.modality, V.s, V.i, se.count);
+  $("vSlider").max = se.count - 1; $("vSlider").value = V.i;
+  $("vCount").textContent = `Image ${V.i + 1} of ${se.count}`;
+  $("vTL").textContent = `${st.patient_name || "-"}\nID ${st.patient_id || "-"}\nBorn ${st.birth_date || "-"}`;
+  $("vTR").textContent = `${st.description || "Study"}\n${st.study_date || ""}\n${st.accession || ""}`;
+  $("vBL").textContent = `${st.modality || ""}  ${se.name}\nImage ${V.i + 1} / ${se.count}`;
+  [...$("vSeries").querySelectorAll("button")].forEach((b, j) => b.classList.toggle("on", j === V.s));
+}
+function vGridDraw() {                                  // contents list: every image in the chosen series as a thumbnail
+  const se = V.series[V.s], job = ++V.job, grid = $("vGrid");
+  const list = V.layout === "list", each = Math.round(se.st.bytes / Math.max(1, se.st.images));
+  const head = `<div class="ghead">${esc(se.st.description || "Study")} - ${esc(se.name)}<span>${se.count} image${se.count === 1 ? "" : "s"} - click one to open it</span>
+    <div class="seg"><button data-l="thumbs" class="${list ? "" : "on"}">Thumbnails</button><button data-l="list" class="${list ? "on" : ""}">List</button></div></div>`;
+  grid.classList.toggle("aslist", list);
+  grid.innerHTML = head + (list
+    ? `<table class="vlist"><thead><tr><th>Image</th><th>Study</th><th>Series</th><th>Type</th><th>Date</th><th class="num">Size</th><th></th></tr></thead><tbody>`
+      + Array.from({length: se.count}, (_, k) => `<tr class="thumb" data-i="${k}"><td>${k + 1} of ${se.count}</td><td>${esc(se.st.description || "Study")}</td><td>${esc(se.name)}</td><td>${esc(se.st.modality || "-")}</td><td>${esc(se.st.study_date || "-")}</td><td class="num">${size(each)}</td><td class="num"><span class="open">Open</span></td></tr>`).join("") + `</tbody></table>`
+    : Array.from({length: se.count}, (_, k) => `<button class="thumb" data-i="${k}"><canvas width="128" height="128"></canvas>${k + 1}</button>`).join(""));
+  grid.scrollTop = 0;
+  [...grid.querySelectorAll(".seg button")].forEach(b => b.onclick = () => { V.layout = b.dataset.l; vGridDraw(); });
+  const cells = [...grid.querySelectorAll(".thumb")];
+  cells.forEach(c => c.onclick = () => { V.i = +c.dataset.i; V.mode = "image"; vShow(); });
+  if (list) return;
+  if (vReal()) { const s = V.s; (async () => { for (let k = 0; k < cells.length; k++) { if (job !== V.job) return;
+      await vPaint(cells[k].firstChild, s, k, true, () => job === V.job); } })(); return; }
+  const off = document.createElement("canvas"); off.width = off.height = 512;
+  const octx = off.getContext("2d", {willReadFrequently:true}); let k = 0;
+  (function batch() { if (job !== V.job) return;
+    for (let c = 0; c < 6 && k < cells.length; c++, k++) { drawSlice(octx, se.st.modality, V.s, k, se.count); cells[k].firstChild.getContext("2d").drawImage(off, 0, 0, 128, 128); }
+    if (k < cells.length) setTimeout(batch, 0); })();
+}
+function vShow() {
+  const grid = V.mode === "grid";
+  $("vGrid").classList.toggle("on", grid); $("vStage").classList.toggle("off", grid); $("vFoot").classList.toggle("off", grid);
+  $("vMode").textContent = grid ? "Single image" : "All images";
+  [...$("vSeries").querySelectorAll("button")].forEach((b, j) => b.classList.toggle("on", j === V.s));
+  if (grid) vGridDraw(); else { V.job++; vDraw(); }
+}
+async function openViewer(one, mode) {
+  const list = [].concat(one), st = list[0], real = vReal();
+  $("vNote").textContent = real ? "Basic viewer - for checking, not for diagnosis" : "Demo viewer - simulated images, not patient data";
+  $("vBR").textContent = real ? "" : "SIMULATED IMAGE"; $("vText").classList.remove("on");
+  if (real) { const r = await call("view_open", list.map(x => x.study_uid));
+    if (!r.ok) { $("vPatient").textContent = st.patient_name || "-"; $("vStudy").textContent = ""; $("vSeries").innerHTML = ""; V.series = []; V.job++;
+      const cv = $("vCanvas"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); $("vTL").textContent = $("vTR").textContent = $("vBL").textContent = $("vBR").textContent = "";
+      $("vText").textContent = r.error || "These images cannot be viewed."; $("vText").classList.add("on");
+      $("vGrid").classList.remove("on"); $("vStage").classList.remove("off"); $("vFoot").classList.add("off"); $("viewer").classList.add("on"); return; }
+    V.series = r.series.map(se => ({name: se.name, count: se.count, st: list.find(x => x.study_uid === se.study_uid) || st})); }
+  else V.series = list.flatMap(x => makeSeries(x).map(se => ({...se, st: x})));
+  V.study = st; V.s = 0; V.i = Math.floor(V.series[0].count/2);
+  $("vPatient").textContent = st.patient_name || "-";
+  $("vStudy").textContent = list.length > 1 ? `Whole disc  -  ${list.length} studies` : `${st.description || "Study"}  -  ${st.study_date || ""}`;
+  $("vSeries").innerHTML = V.series.map((se, j) => `${list.length > 1 && (j === 0 || V.series[j - 1].st !== se.st) ? `<div class="vhead">${esc(se.st.description || "Study")}</div>` : ""}<button data-s="${j}">${esc(se.name)}<small>${se.count} image${se.count === 1 ? "" : "s"}</small></button>`).join("");
+  [...$("vSeries").querySelectorAll("button")].forEach(b => b.onclick = () => { V.s = +b.dataset.s; V.i = Math.floor(V.series[V.s].count/2); vShow(); });
+  $("vB").value = 100; $("vC").value = 100; vFilter();
+  V.mode = mode || "image";
+  $("viewer").classList.add("on"); vShow();
+}
+const vFilter = () => { $("vCanvas").style.filter = `brightness(${$("vB").value}%) contrast(${$("vC").value}%)`; };
+const vMove = d => { if (!V.series.length) return; const c = V.series[V.s].count; V.i = Math.max(0, Math.min(c - 1, V.i + d)); vDraw(); };
+$("vSlider").oninput = e => { if (!V.series.length) return; V.i = +e.target.value; vDraw(); };
+$("vB").oninput = $("vC").oninput = vFilter;
+$("vStage").addEventListener("wheel", e => { e.preventDefault(); vMove(e.deltaY > 0 ? 1 : -1); }, {passive:false});
+$("vMode").onclick = () => { if (!V.series.length) return; V.mode = V.mode === "grid" ? "image" : "grid"; vShow(); };
+$("vClose").onclick = () => { V.job++; $("viewer").classList.remove("on"); };
+document.addEventListener("keydown", e => { if (!$("viewer").classList.contains("on")) return;
+  if (e.key === "Escape") { V.job++; $("viewer").classList.remove("on"); }
+  if (V.mode === "grid") return;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") vMove(1);
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") vMove(-1); });
+
+page("home"); go(1); igo(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# built and generated
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+# local run output
+start_log.txt
+start_error.txt
+build_log.txt
+burner_check.txt
+burner_diag.txt
+# never commit disc images, exams or backups
+*.iso
+*.part
+*.bak*
+test data/*
+!test data/sample_exam.zip
+setup_log.txt
+cdtool/disc_assets/view_preview.png
+
+_support_keys/
+*.key
+cdtool/keys/support_code.key
+cdtool/brands/active.txt

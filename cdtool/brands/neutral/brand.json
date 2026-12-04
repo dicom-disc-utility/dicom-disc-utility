@@ -1,0 +1,12 @@
+{
+  "product": "DICOM Disc Utility",
+  "remote": "PACS",
+  "gateway_title": "PACS",
+  "support": "your support team",
+  "gateway_ae": "PACS",
+  "volume_label": "DICOM",
+  "disc_title": "Patient images",
+  "code_prefix": "DDU",
+  "logo_alt": "DICOM Disc Utility",
+  "caption": ""
+}
